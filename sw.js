@@ -3,9 +3,9 @@ const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon.svg',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg'
+  './icon.svg',
+  './icon-192.svg',
+  './icon-512.svg'
 ];
 
 self.addEventListener('install', event => {
