@@ -1,17 +1,17 @@
-const CACHE = 'donation-pos-offline-v6';
+const CACHE = 'donation-pos-offline-v7';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
   './qr.js',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './icon-192.svg',
+  './icon-512.svg'
 ];
 
 self.addEventListener('install', event => {
@@ -68,7 +68,7 @@ self.addEventListener('fetch', event => {
     } catch (err) {
       if (req.destination === 'image') {
         const cache = await caches.open(CACHE);
-        const icon = await cache.match('./icons/icon.svg');
+        const icon = await cache.match('./icon.svg');
         if (icon) return icon;
       }
       throw err;
