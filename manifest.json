@@ -1,7 +1,7 @@
 {
   "name": "Donation POS — Offline Till & Receipts",
-  "short_name": "DonationPOS",
-  "description": "Offline-first donation collection POS with till register, Z-reports and 58mm/80mm thermal receipts.",
+  "short_name": "Donation POS",
+  "description": "Donation Collection POS with Till Register, Z-reports and 58mm/80mm Thermal receipts.",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
@@ -17,31 +17,31 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-192.png",
+      "src": "icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -54,7 +54,7 @@
       "url": "./index.html#/donate",
       "icons": [
         {
-          "src": "icons/icon.svg",
+          "src": "icon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
@@ -66,7 +66,7 @@
       "url": "./index.html#/till",
       "icons": [
         {
-          "src": "icons/icon.svg",
+          "src": "icon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
@@ -78,7 +78,7 @@
       "url": "./index.html#/donations",
       "icons": [
         {
-          "src": "icons/icon.svg",
+          "src": "icon.svg",
           "sizes": "any",
           "type": "image/svg+xml"
         }
