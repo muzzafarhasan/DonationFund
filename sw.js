@@ -1,4 +1,4 @@
-const CACHE = 'donation-pos-offline-v7';
+const CACHE = 'donation-pos-offline-v8';
 const SHELL = [
   './',
   './index.html',
