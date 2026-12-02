@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#0b3d2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DonationPOS">
-<meta name="description" content="Offline donation POS with till register and thermal receipts.">
+<meta name="apple-mobile-web-app-title" content="Donation POS">
+<meta name="description" content="Donation POS with Till Register and Thermal Receipts.">
 <title>Donation POS — Offline</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
   --ink:#14100c;--ink2:#2a231c;--muted:#6b5f52;
@@ -439,7 +439,7 @@ body.app-locked .shell,body.app-locked .mobilenav,body.app-locked #overlay-root,
       <span class="mark">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l3 3v17l-2-1-2 1-2-1-2 1-2-1-2 1V2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
       </span>
-      <span class="btext"><span id="org-title">Donation POS</span><small>Offline till &amp; thermal receipts</small></span>
+      <span class="btext"><span id="org-title">Donation POS</span><small>Offline Till &amp; Thermal Receipts</small></span>
     </div>
     <div class="spacer"></div>
     <span id="till-badge" class="badge gray">Till closed</span>
@@ -595,7 +595,7 @@ function trapFocus(root,e){const f=focusables(root);if(!f.length)return;const fi
 /* ================= seed ================= */
 function at(days,h,m){const d=new Date();d.setDate(d.getDate()-days);d.setHours(h,m,0,0);return d.toISOString();}
 function seedData(){
-  const cfg={orgName:'Al-Noor Welfare Trust',address:'12 Shahrah-e-Quaid, Karachi',phone:'+92 21 3456 7890',regNo:'REG-KHI-2019-0442',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',footerText:'JazakAllah Khair — your gift changes lives.',enableQR:true,qrBaseUrl:'https://alnoor.example.org/verify/',cashierName:'Ayesha Khan',nextDonorSeq:7,nextReceiptSeq:13,quickAmounts:[100,500,1000,2500,5000],savedViews:[]};
+  const cfg={orgName:'Edhi Welfare Trust',address:'Main Rashid Minhas Road, near Sohrab Goth flyover, Karachi',phone:'+92 21 3456 7890',regNo:'REG-KHI-2019-0442',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',footerText:'JazakAllah Khair — your gift changes lives.',enableQR:true,qrBaseUrl:'https://example.com/verify/',cashierName:'Tariq Basheer',nextDonorSeq:7,nextReceiptSeq:13,quickAmounts:[100,500,1000,2500,5000],savedViews:[]};
   const donors=[
     {id:'d1',donorCode:'DNR-2026-0001',name:'Imran Sheikh',phone:'+923001234567',email:'imran@example.com',address:'Block 4, Gulshan',notes:'Prefers evening pickup',createdAt:at(40,10,0)},
     {id:'d2',donorCode:'DNR-2026-0002',name:'Fatima Noor',phone:'+923219876543',email:'fatima@example.com',address:'DHA Phase 2',notes:'',createdAt:at(35,11,20)},
@@ -622,8 +622,8 @@ function seedData(){
   const yCash=donations.filter(d=>d.tillSessionId==='t-yest'&&d.status==='active'&&d.paymentMode==='Cash').reduce((s,d)=>s+d.amount,0);
   const expected=50000-10000+yCash;
   const tillSessions=[
-    {id:'t-yest',openedBy:'Ayesha Khan',openedAt:at(1,9,0),openingCash:50000,cashIn:0,cashOut:10000,closedBy:'Ayesha Khan',closedAt:at(1,18,0),expectedClosingCash:expected,actualClosingCash:expected,variance:0,status:'closed',transactions:[{type:'out',amount:10000,reason:'Petrol for pickup',at:at(1,13,0)}]},
-    {id:'t-open',openedBy:'Ayesha Khan',openedAt:at(0,9,0),openingCash:50000,cashIn:20000,cashOut:5000,closedBy:null,closedAt:null,expectedClosingCash:null,actualClosingCash:null,variance:null,status:'open',transactions:[{type:'in',amount:20000,reason:'Float top-up',at:at(0,9,5)},{type:'out',amount:5000,reason:'Receipt rolls',at:at(0,10,0)}]}
+    {id:'t-yest',openedBy:'Asif Khan',openedAt:at(1,9,0),openingCash:50000,cashIn:0,cashOut:10000,closedBy:'Ayesha Khan',closedAt:at(1,18,0),expectedClosingCash:expected,actualClosingCash:expected,variance:0,status:'closed',transactions:[{type:'out',amount:10000,reason:'Petrol for pickup',at:at(1,13,0)}]},
+    {id:'t-open',openedBy:'Asif Khan',openedAt:at(0,9,0),openingCash:50000,cashIn:20000,cashOut:5000,closedBy:null,closedAt:null,expectedClosingCash:null,actualClosingCash:null,variance:null,status:'open',transactions:[{type:'in',amount:20000,reason:'Float top-up',at:at(0,9,5)},{type:'out',amount:5000,reason:'Receipt rolls',at:at(0,10,0)}]}
   ];
   return{config:cfg,donors,donations,tillSessions};
 }
@@ -831,7 +831,7 @@ async function screenDashboard(){
   const t=App.openTill();const st=t?sessionTotals(t.id):{cash:0,cheque:0,count:0};
   const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const k=dateKey(d.toISOString());return{k,label:d.toLocaleDateString('en-GB',{weekday:'short'}),sum:active.filter(x=>dateKey(x.createdAt)===k).reduce((s,x)=>s+x.amount,0)};});
   const max=Math.max(1,...days.map(d=>d.sum));const recent=[...active].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,6);
-  app.innerHTML=head('Dashboard','Live totals from this device',`<a class="btn primary" href="#/donate">➕ New donation</a>`)+`
+  app.innerHTML=head('Dashboard','Live totals from this device',`<a class="btn primary" href="#/donate">➕ New Donation</a>`)+`
   <div class="grid cols-4" style="margin-bottom:1rem">
     <div class="stat g"><div class="k">Today collected</div><div class="v">${money(todaySum,App.state.config.currency)}</div><div class="s">${todayD.length} active receipts</div></div>
     <div class="stat b"><div class="k">Open till sales</div><div class="v">${money(st.cash+st.cheque,App.state.config.currency)}</div><div class="s">${t?'Cash '+money(st.cash)+' · Cheque '+money(st.cheque):'No till open'}</div></div>
@@ -1320,7 +1320,7 @@ async function openInstallDoctor(){
     body:`<div id="install-checks" class="grid" style="gap:.5rem"><div class="empty" style="padding:1rem">Checking install requirements…</div></div>
       <div id="install-actions" class="row" style="margin-top:1rem"></div>
       <div class="hr"></div>
-      <div class="install-note"><span class="ico">ℹ️</span><div>This is a pure HTML/JS/CSS offline page. No Python or server code is required to use it. For browser installation, the same folder must be served from HTTPS or localhost; opening <span class="mono">file://</span> works offline but browsers block PWA install there.</div></div>`,
+      <div class="install-note"><span class="ico">ℹ️</span><div>This is a offline app. No server is required to use it. For browser installation, the same folder must be served from HTTPS or localhost; opening <span class="mono">file://</span> works offline but browsers block PWA install there.</div></div>`,
     footer:`<button class="btn ghost" data-close>Close</button><button class="btn" data-repair>Repair offline cache</button><button class="btn primary" data-reload>Reload &amp; retry</button>`,
     onMount(el,close){
       el.querySelector('[data-close]').onclick=close;
@@ -1362,7 +1362,7 @@ async function openInstallDoctor(){
         if(installed){
           actions.innerHTML=`<div class="alert ok" style="width:100%">Already installed. Install buttons are hidden in the installed app.</div>`;
         }else if(!secure){
-          actions.innerHTML=`<div class="alert warn" style="width:100%"><b>Install is blocked on this URL.</b><br>Use any static HTTPS host or localhost for the same folder, then open it there. No Python is needed.</div>`;
+          actions.innerHTML=`<div class="alert warn" style="width:100%"><b>Install is blocked on this URL.</b><br>Use any static HTTPS host or localhost for the same folder, then open it there. No server is needed.</div>`;
         }else if(!swActive){
           actions.innerHTML=`<div class="alert warn" style="width:100%">Service worker is not active. Use <b>Repair offline cache</b> below, then reload.</div>`;
         }else if(!deferredPrompt){
