@@ -1,11 +1,17 @@
-const CACHE = 'donation-pos-offline-v4';
+const CACHE = 'donation-pos-offline-v6';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg',
-  './icon-192.svg',
-  './icon-512.svg'
+  './qr.js',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.svg',
+  './icons/icon-512.svg'
 ];
 
 self.addEventListener('install', event => {

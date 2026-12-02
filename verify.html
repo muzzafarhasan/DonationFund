@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Receipt verification</title>
+<style>
+:root{--g:#0b3d2e;--paper:#f7f1e3;--line:#d8cbb0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(160deg,#f8f3e7,#eadfc6);color:#14100c;display:grid;place-items:start center;padding:1rem}
+.card{width:min(460px,100%);margin-top:6vh;background:#fffdf7;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,16,12,.14);overflow:hidden}
+.hd{background:var(--g);color:var(--paper);padding:1rem 1.2rem;font-weight:800;border-bottom:3px solid #f59e0b}
+.bd{padding:1.2rem}.status{padding:.8rem 1rem;border-radius:12px;font-weight:700;margin-bottom:1rem}
+.ok{background:#dcfce7;color:#14532d;border:1px solid #86efac}.warn{background:#fef3c7;color:#78350f;border:1px solid #fcd34d}.bad{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}.info{background:#e0f2fe;color:#0c4a6e;border:1px solid #7dd3fc}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;margin:0}dt{color:#6b5f52;font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+.amt{font-size:1.6rem;font-weight:900;color:#1c7a55}.small{font-size:.82rem;color:#6b5f52;margin-top:1rem;line-height:1.5}code{font-family:ui-monospace,monospace}
+</style></head><body>
+<div class="card"><div class="hd" id="org">Donation receipt verification</div><div class="bd" id="out">Checking…</div></div>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+const no=(q.get('r')||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'')).trim();
+const a=q.get('a'),d=q.get('d')||'',c=q.get('c')||'';
+const out=document.getElementById('out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const date=d&&/^\d{8}$/.test(d)?new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+function render(cls,title,msg,cur,org,extra){
+  if(org)document.getElementById('org').textContent=org;
+  const amt=a!=null&&a!==''?`${esc(cur||'')} ${(Number(a)/100).toLocaleString('en-US',{minimumFractionDigits:2})}`:'—';
+  out.innerHTML=`<div class="status ${cls}">${title}</div><p style="margin:.2rem 0 1rem">${msg}</p><dl><dt>Receipt</dt><dd><code>${esc(no)||'—'}</code></dd><dt>Amount</dt><dd class="amt">${amt}</dd><dt>Date</dt><dd>${date}</dd></dl>${extra||''}`;
+}
+if(!no){out.innerHTML='<div class="status bad">No receipt number in this link.</div>';return;}
+fetch('verified.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{
+  const r=j.receipts&&j.receipts[no];
+  if(!r)return render('bad','Receipt not found','This receipt number is not in the organisation’s published list. It may be newer than the last published list, or not genuine.',j.currency,j.org,`<p class="small">List generated ${esc(j.generated||'')}</p>`);
+  const match=(c?c===r.c:false)&&(a==null||Number(a)===r.a)&&(!d||d===r.d);
+  if(!match)return render('bad','⚠ Does not match','The details in this link do not match the organisation’s records for this receipt number.',j.currency,j.org);
+  if(r.s==='void')return render('warn','Receipt is VOID','This receipt was genuine but has been cancelled by the organisation.',j.currency,j.org);
+  render('ok','✓ Verified genuine','Receipt number, amount, date and security code match the organisation’s records.',j.currency,j.org,`<p class="small">Checked against list generated ${esc(j.generated||'')}.</p>`);
+}).catch(()=>render('info','Receipt details (not independently verified)','This page shows what the QR code contains. The organisation has not published a verification list, so authenticity cannot be confirmed online. Ask the organisation to confirm the receipt number.','',null,`<dl style="margin-top:1rem"><dt>Security code</dt><dd><code>${esc(c)||'—'}</code></dd></dl>`));
+})();
+</script></body></html>
