@@ -54,9 +54,9 @@
       "url": "./index.html#/donate",
       "icons": [
         {
-          "src": "icon.svg",
+          "src": "shortcut-donate-96.png",
           "sizes": "any",
-          "type": "image/svg+xml"
+          "type": "image/png"
         }
       ]
     },
@@ -66,9 +66,9 @@
       "url": "./index.html#/till",
       "icons": [
         {
-          "src": "icon.svg",
+          "src": "shortcut-till-96.png",
           "sizes": "any",
-          "type": "image/svg+xml"
+          "type": "image/png"
         }
       ]
     },
@@ -78,9 +78,9 @@
       "url": "./index.html#/donations",
       "icons": [
         {
-          "src": "icon.svg",
+          "src": "shortcut-receipts-96.png",
           "sizes": "any",
-          "type": "image/svg+xml"
+          "type": "image/png"
         }
       ]
     }
