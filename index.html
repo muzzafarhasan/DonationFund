@@ -543,6 +543,37 @@ body.offline .offline-banner{display:block}
   .expense-meta{font-size:.72rem;gap:.3rem}
   .expense-actions{flex-shrink:0}
 }
+  @media (max-width:400px){
+  .expense-card{padding:.6rem;gap:.4rem}
+  .expense-icon{width:32px;height:32px;font-size:1rem;border-radius:8px}
+  .expense-title{font-size:.82rem}
+  .expense-amount{font-size:.88rem}
+  .expense-meta{font-size:.68rem;gap:.25rem}
+  .expense-notes{font-size:.72rem}
+  .expense-actions{gap:.2rem}
+  .btn-action{width:30px;height:30px;font-size:.85rem}
+  .badge{font-size:.65rem;padding:.2rem .4rem}
+}
+
+@media (max-width:360px){
+  .expense-card{padding:.5rem;gap:.35rem}
+  .expense-icon{width:28px;height:28px;font-size:.9rem}
+  .expense-title{font-size:.78rem}
+  .expense-amount{font-size:.82rem}
+  .expense-meta{font-size:.65rem}
+  .expense-notes{font-size:.68rem}
+  .btn-action{width:28px;height:28px;font-size:.8rem}
+  .badge{font-size:.6rem;padding:.15rem .35rem}
+}
+  @media (max-width:360px){
+  .expense-actions{
+    width:100%;
+    justify-content:flex-end;
+    margin-top:.3rem;
+    padding-top:.3rem;
+    border-top:1px solid var(--line);
+  }
+}
 @media (max-width:400px){
   .receipt-paper.cols-48{font-size:calc(9.4px*var(--scale,1))}
   .brand #org-title{max-width:36vw}
