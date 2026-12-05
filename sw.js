@@ -1,17 +1,13 @@
-const CACHE = 'donation-pos-offline-v8';
+const CACHE = 'donation-pos-offline-v18';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './qr.js',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-192.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './icon-192.svg',
-  './icon-512.svg'
+  'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',
+  'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'
 ];
 
 self.addEventListener('install', event => {
@@ -68,7 +64,7 @@ self.addEventListener('fetch', event => {
     } catch (err) {
       if (req.destination === 'image') {
         const cache = await caches.open(CACHE);
-        const icon = await cache.match('./icon.svg');
+        const icon = await cache.match('./icons/icon.svg');
         if (icon) return icon;
       }
       throw err;
