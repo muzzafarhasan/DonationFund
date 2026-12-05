@@ -10,8 +10,8 @@
 <meta name="description" content="Offline donation POS with till register, thermal receipts, donor cards, expenses and QR scanning.">
 <title>Donation POS — Offline</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
@@ -41,7 +41,6 @@ button,input,select,textarea{font:inherit;max-width:100%}
 a{color:var(--green2)}
 img{max-width:100%}
 .shell{position:relative;z-index:1;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;min-height:100vh;min-height:100dvh}
-
 header.top{grid-column:1/-1;position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.6rem;min-width:0;padding:.6rem .9rem;color:var(--paper);background:linear-gradient(120deg,#07271d,#0b3d2e 45%,#12563f);border-bottom:3px solid var(--amber);box-shadow:0 8px 24px rgba(7,39,29,.35)}
 .icon-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--paper);cursor:pointer}
 .icon-btn:hover{background:rgba(255,255,255,.16)}
@@ -63,7 +62,6 @@ header.top{grid-column:1/-1;position:sticky;top:0;z-index:40;display:flex;align-
 .badge.purple{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
 header.top .badge.gray{background:rgba(255,255,255,.1);color:#e7e5e4;border-color:rgba(255,255,255,.25)}
 header.top .badge.green{background:rgba(132,204,22,.2);color:#d9f99d;border-color:rgba(132,204,22,.5)}
-
 nav.rail{grid-row:2/4;background:linear-gradient(180deg,#0a2f24,#07271d);color:#cfe5d8;padding:1rem .7rem;display:flex;flex-direction:column;gap:.3rem;border-right:1px solid rgba(255,255,255,.06);min-width:0}
 nav.rail a{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:12px;color:#cfe5d8;text-decoration:none;font-weight:600;border:1px solid transparent;transition:.15s;min-width:0}
 nav.rail a .ri{font-size:1.05rem;line-height:1;flex:none}
@@ -74,7 +72,6 @@ nav.rail .rail-foot{margin-top:auto;font-size:11px;opacity:.7;line-height:1.5}
 main{grid-column:2;min-width:0;padding:1.1rem 1.2rem 2rem}
 footer.status{grid-column:2;display:flex;flex-wrap:wrap;gap:.35rem .7rem;align-items:center;padding:.45rem 1.2rem;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(255,253,247,.7)}
 nav.mobilenav{display:none}
-
 .menu-scrim{position:fixed;inset:0;z-index:88;background:var(--scrim);backdrop-filter:blur(2px);opacity:0;transition:opacity .2s ease;touch-action:none}
 .menu-scrim.show{opacity:1}
 .mobile-menu{position:fixed;top:0;left:0;bottom:0;z-index:90;width:min(322px,86vw);display:flex;flex-direction:column;color:#e8f1ea;background:linear-gradient(170deg,#0a3327,#07271d 60%,#061e17);border-right:3px solid var(--amber);box-shadow:22px 0 60px rgba(0,0,0,.45);transform:translateX(-102%);transition:transform .26s cubic-bezier(.22,.7,.3,1);height:100vh;height:100dvh;overscroll-behavior:contain}
@@ -105,7 +102,6 @@ nav.mobilenav{display:none}
 .mm-foot{padding:.75rem .9rem calc(.85rem + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1);display:grid;gap:.45rem;background:rgba(0,0,0,.18)}
 .mm-foot .btn.ghost{color:#e8f1ea;border-color:rgba(255,255,255,.28)}
 .mm-meta{font-size:11px;opacity:.65;text-align:center}
-
 h1,h2,h3{margin:0}
 .page-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1rem}
 .page-head h2{font-size:clamp(1.1rem,3.6vw,1.35rem);letter-spacing:-.01em}
@@ -181,7 +177,6 @@ tr.sel{background:#ecfdf5}
 tr.void td{color:var(--muted)}
 .tablewrap{overflow-x:auto;overscroll-behavior-x:contain}
 .dcards{display:none}
-.only-mobile{display:none!important}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .6rem;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.78rem;font-weight:700;cursor:pointer}
 .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -289,7 +284,6 @@ body.offline .offline-banner{display:block}
 .kv span{overflow-wrap:anywhere}
 .install-note{display:flex;gap:.6rem;align-items:flex-start;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.88rem}
 .install-note .ico{font-size:1.3rem;flex:none}
-
 .dcard{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .8rem;border-bottom:1px solid var(--line);background:#fff;cursor:pointer}
 .dcard.sel{background:#ecfdf5}
 .dcard.void{color:var(--muted)}
@@ -304,26 +298,20 @@ body.offline .offline-banner{display:block}
 .dcard .dacts{display:flex;flex-direction:column;gap:.3rem;flex:none}
 .selbar{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);background:#fbf6ea;font-size:.82rem;font-weight:700}
 .selbar input{width:20px;height:20px}
-
-/* ---------- Action buttons (donor list, etc.) ---------- */
 .btn-action{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fbf6ea;display:inline-grid;place-items:center;cursor:pointer;transition:.15s;font-size:1.05rem;color:var(--ink2);padding:0;flex:none}
 .btn-action:hover{background:#ecfdf5;border-color:var(--green3);color:var(--green2);transform:translateY(-1px);box-shadow:0 3px 8px rgba(14,107,69,.15)}
 .btn-action:active{transform:translateY(0)}
 .btn-action.danger:hover{background:#fee2e2;border-color:var(--red);color:var(--red)}
 .btn-action.blue:hover{background:#dbeafe;border-color:var(--blue);color:var(--blue)}
 .btn-action.purple:hover{background:#f3e8ff;border-color:#9333ea;color:#6b21a8}
-
-/* ---------- Expenses ---------- */
-.expense-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem;margin-bottom:.6rem;display:flex;gap:.75rem;align-items:flex-start;transition:.15s}
+.expense-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem;margin-bottom:.6rem;display:flex;gap:.75rem;align-items:flex-start;transition:.15s;flex-wrap:wrap}
 .expense-card:hover{border-color:var(--amber);box-shadow:0 4px 12px rgba(245,158,11,.12)}
 .expense-icon{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}
 .expense-body{flex:1;min-width:0}
-.expense-title{font-weight:700;font-size:.95rem;margin-bottom:.15rem}
+.expense-title{font-weight:700;font-size:.95rem;margin-bottom:.15rem;word-break:break-word}
 .expense-meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.expense-amount{font-weight:900;font-size:1.05rem;color:var(--red);white-space:nowrap;margin-left:auto}
-.expense-actions{display:flex;gap:.3rem;flex:none}
-
-/* ---------- lock screen ---------- */
+.expense-amount{font-weight:900;font-size:1.05rem;color:var(--red);white-space:nowrap}
+.expense-actions{display:flex;gap:.3rem;flex:none;width:100%;justify-content:flex-end;margin-top:.5rem}
 .lock-screen{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:1rem;background:radial-gradient(1200px 600px at 85% -10%,rgba(132,204,22,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(245,158,11,.14),transparent 55%),linear-gradient(160deg,#0a3327 0%,#07271d 55%,#061e17 100%);animation:fade .25s ease}
 .lock-screen::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:screen;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
 .lock-card{width:min(380px,100%);background:var(--card);border-radius:20px;padding:2rem 1.5rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);animation:pop .3s ease}
@@ -342,16 +330,15 @@ body.offline .offline-banner{display:block}
 .pin-status .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .pin-status.on .dot{background:var(--green3);box-shadow:0 0 0 3px rgba(28,122,85,.25)}
 .pin-status.off .dot{background:var(--muted)}
-
-/* ---------- donor card ---------- */
 .card-preview-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:.5rem}
 .donor-card{position:relative;width:320px;height:200px;border-radius:16px;background:linear-gradient(135deg,#0b3d2e 0%,#12563f 45%,#1c7a55 100%);color:#f7f1e3;padding:1.1rem 1.2rem;box-shadow:0 12px 32px rgba(11,61,46,.45),inset 0 1px 0 rgba(255,255,255,.15);overflow:hidden;font-family:ui-sans-serif,system-ui,sans-serif}
 .donor-card::before{content:"";position:absolute;top:-40%;right:-20%;width:70%;height:140%;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.22),transparent 70%);pointer-events:none}
 .donor-card::after{content:"";position:absolute;bottom:-30%;left:-15%;width:60%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(132,204,22,.18),transparent 70%);pointer-events:none}
-.dc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
-.dc-org{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fde68a;line-height:1.3}
+.dc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;gap:.4rem}
+.dc-card-logo{width:32px;height:32px;border-radius:6px;object-fit:contain;background:rgba(255,255,255,.15);padding:2px;flex:none}
+.dc-org{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fde68a;line-height:1.3;flex:1;min-width:0}
 .dc-org small{display:block;font-weight:500;opacity:.7;letter-spacing:.02em;text-transform:none;font-size:.62rem;margin-top:.15rem}
-.dc-chip{width:38px;height:28px;border-radius:5px;background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;overflow:hidden}
+.dc-chip{width:38px;height:28px;border-radius:5px;background:linear-gradient(135deg,#fbbf24,#d97706);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative;overflow:hidden;flex:none}
 .dc-chip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.12) 6px 7px),repeating-linear-gradient(0deg,transparent 0 8px,rgba(0,0,0,.12) 8px 9px)}
 .dc-body{margin-top:.9rem;position:relative;z-index:1;display:flex;gap:.9rem;align-items:center}
 .dc-photo{width:56px;height:56px;border-radius:10px;flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);object-fit:cover;display:grid;place-items:center;font-size:1.4rem;overflow:hidden}
@@ -374,8 +361,6 @@ body.offline .offline-banner{display:block}
 .btn-card-print:hover{filter:brightness(1.08)}
 .btn-card-photo{background:transparent;border:1px dashed var(--line);color:var(--muted);font-weight:700;font-size:.78rem}
 .btn-card-photo:hover{border-color:var(--green3);color:var(--green2);background:#ecfdf5}
-
-/* ---------- QR scanner ---------- */
 #qr-reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:280px;position:relative}
 #qr-reader video{width:100%;height:auto;display:block;border-radius:12px}
 #qr-reader__scan_region{min-height:280px}
@@ -384,7 +369,6 @@ body.offline .offline-banner{display:block}
 #qr-reader__dashboard button:hover{filter:brightness(1.1)}
 #qr-reader__dashboard span{font-size:.75rem!important;color:var(--muted)!important}
 #qr-reader__dashboard select{padding:.3rem .5rem;border-radius:6px;border:1px solid var(--line)}
-#qr-reader__dashboard_section_csr label,#qr-reader__dashboard_section_fcp label{font-size:.78rem!important;font-weight:600!important}
 #qr-reader a{display:none!important}
 #qr-reader__header_message{display:none!important}
 .scanner-status{margin-top:.75rem;padding:.75rem;border-radius:10px;font-size:.88rem;text-align:center;min-height:2.4em}
@@ -410,8 +394,6 @@ body.offline .offline-banner{display:block}
 .scanner-line{position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,#fbbf24,transparent);animation:scanmove 2.2s ease-in-out infinite;box-shadow:0 0 12px rgba(251,191,36,.6)}
 @keyframes scanmove{0%,100%{top:15%}50%{top:85%}}
 @media (prefers-reduced-motion:reduce){.scanner-line{animation:none;top:50%}}
-
-/* ---------- Collapsible Preview Controls ---------- */
 .preview-controls-wrapper{position:sticky;top:0;z-index:10;background:#fbf6ea;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:all .3s ease}
 .preview-controls-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem;cursor:pointer;user-select:none;background:linear-gradient(180deg,#fffdf7,#f6efdd);border-bottom:1px solid var(--line)}
 .preview-controls-header:hover{background:linear-gradient(180deg,#f6efdd,#efe6d2)}
@@ -440,8 +422,6 @@ body.offline .offline-banner{display:block}
 .share-option:hover{background:#fbf6ea;border-color:var(--green3)}
 .share-option-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
 .share-option-label{font-size:.85rem;font-weight:600}
-
-/* ---------- A4 Collection Report ---------- */
 #report-print{display:none}
 .report-header{text-align:center;margin-bottom:20px;border-bottom:2px solid #0b3d2e;padding-bottom:15px}
 .report-logo{max-width:80px;max-height:80px;margin-bottom:10px}
@@ -468,16 +448,6 @@ body.offline .offline-banner{display:block}
 .report-net-row{background:#1c7a55!important;color:#fff;font-weight:700}
 .report-net-row td{border-color:#1c7a55;padding:10px 6px;font-size:13px}
 .report-footer{margin-top:30px;padding-top:15px;border-top:1px solid #d8cbb0;font-size:10px;color:#666;display:flex;justify-content:space-between}
-
-/* ---------- Reports Dashboard ---------- */
-.report-card{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:#fff;border:1px solid var(--line);border-radius:14px;transition:all .2s;cursor:pointer}
-.report-card:hover{border-color:var(--green3);box-shadow:0 8px 24px rgba(14,107,69,.12);transform:translateY(-2px)}
-.report-card-icon{width:56px;height:56px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:var(--green2)}
-.report-card-body{flex:1;min-width:0}
-.report-card-title{font-weight:800;font-size:1rem;margin-bottom:.25rem}
-.report-card-desc{font-size:.82rem;color:var(--muted);margin-bottom:.5rem;line-height:1.4}
-.report-card-meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.72rem}
-.report-card-meta .badge{font-size:.68rem;padding:.18rem .45rem}
 .danger-zone{border:1px dashed #fca5a5;background:#fff5f5;border-radius:12px;overflow:hidden}
 .danger-zone summary{padding:.75rem 1rem;cursor:pointer;font-weight:700;font-size:.85rem;color:#991b1b;list-style:none;display:flex;align-items:center;gap:.5rem;user-select:none}
 .danger-zone summary::-webkit-details-marker{display:none}
@@ -488,7 +458,11 @@ body.offline .offline-banner{display:block}
 .quick-range button{padding:.4rem .7rem;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.78rem;font-weight:600;cursor:pointer;transition:.15s}
 .quick-range button:hover{border-color:var(--green3);background:#ecfdf5}
 .quick-range button.active{background:var(--green);color:#fff;border-color:var(--green)}
-
+.purpose-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:999px;background:#ecfdf5;color:var(--green2);border:1px solid var(--green3);font-size:.82rem;font-weight:600;margin:.2rem}
+.purpose-chip button{background:transparent;border:0;color:var(--red);cursor:pointer;font-weight:900;padding:0;margin-left:.2rem;font-size:1rem;line-height:1}
+.purpose-chip button:hover{color:#7f1d1d}
+.purpose-chip.default{background:#f3f4f6;color:var(--muted);border-color:var(--line);cursor:default}
+.purpose-chip.default button{display:none}
 @media (max-width:1100px) and (min-width:769px){
   :root{--rail-w:78px}
   nav.rail{padding:.8rem .45rem;align-items:stretch}
@@ -502,7 +476,6 @@ body.offline .offline-banner{display:block}
   .preview-layout{grid-template-columns:220px minmax(0,1fr)}
   main{padding:1rem 1rem 2rem}
 }
-
 @media (max-width:768px){
   :root{--head-h:56px}
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -528,8 +501,6 @@ body.offline .offline-banner{display:block}
   .modal-card .ft{padding:.65rem .8rem}
   .modal-card .ft .btn{flex:1 1 auto}
   .drawer .bd{padding:.8rem}
-  .only-mobile{display:flex!important}
-  .no-mobile{display:none!important}
   nav.mobilenav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:linear-gradient(120deg,#07271d,#0b3d2e);border-top:2px solid var(--amber);padding:.35rem .25rem calc(.35rem + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(7,39,29,.3);gap:2px}
   nav.mobilenav a,nav.mobilenav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;color:#cfe5d8;text-decoration:none;font-size:.63rem;font-weight:700;padding:.35rem .2rem;border-radius:11px;border:0;background:transparent;cursor:pointer;font-family:inherit}
   nav.mobilenav .mn-i{font-size:1.15rem;line-height:1}
@@ -537,13 +508,8 @@ body.offline .offline-banner{display:block}
   nav.mobilenav a.cta{color:#1c1206;background:linear-gradient(120deg,#fbbf24,var(--amber));margin-top:-14px;box-shadow:0 8px 20px rgba(245,158,11,.45)}
   nav.mobilenav a.cta .mn-i{font-size:1.35rem}
   .report-summary{grid-template-columns:1fr}
-  .report-card{padding:1rem;gap:.75rem}
-  .report-card-icon{width:48px;height:48px;font-size:1.5rem}
 }
-@media (max-width:760px){
-  .tablewrap{display:none}
-  .dcards{display:block}
-}
+@media (max-width:760px){.tablewrap{display:none}.dcards{display:block}}
 @media (max-width:560px){
   .cols-2{grid-template-columns:minmax(0,1fr)}
   .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -568,13 +534,18 @@ body.offline .offline-banner{display:block}
   .scanner-frame{width:180px;height:180px}
   .scanner-frame::before,.scanner-frame::after,.scanner-frame span::before,.scanner-frame span::after{width:24px;height:24px}
   .btn-action{width:34px;height:34px;font-size:.95rem}
+  .expense-card{padding:.7rem;gap:.5rem}
+  .expense-icon{width:36px;height:36px;font-size:1.1rem}
+  .expense-title{font-size:.88rem}
+  .expense-amount{font-size:.95rem}
+  .expense-meta{font-size:.72rem}
+  .expense-actions{width:auto;margin-top:0}
 }
 @media (max-width:400px){
   .receipt-paper.cols-48{font-size:calc(9.4px*var(--scale,1))}
   .brand #org-title{max-width:36vw}
   .pad button{height:52px;font-size:1.15rem}
 }
-
 @media (hover:none) and (pointer:coarse){
   .preview-controls-header{padding:1rem}
   .preview-controls-toggle{width:32px;height:32px}
@@ -586,7 +557,6 @@ body.offline .offline-banner{display:block}
   .switch input:checked+i::after{left:23px}
   .btn-action{width:42px;height:42px;font-size:1.15rem}
 }
-
 @media print{
   body *{visibility:hidden!important}
   #receipt,#receipt *{visibility:visible!important}
@@ -612,6 +582,7 @@ body.offline .offline-banner{display:block}
   #donor-card-print .dc-body{margin-top:2.5mm;gap:2.5mm}
   #donor-card-print .dc-bottom{left:4mm;right:4mm;bottom:3mm}
   #donor-card-print .dc-top{padding-right:22mm}
+  #donor-card-print .dc-card-logo{width:8mm;height:8mm;border-radius:1.5mm;padding:.5mm}
   #report-print{display:block!important;position:absolute;left:0;top:0;width:100%;color:#000;background:#fff}
   @page{size:A4 portrait;margin:15mm}
   .report-table thead{display:table-header-group}
@@ -656,7 +627,6 @@ body.offline .offline-banner{display:block}
   <main id="app" tabindex="-1"></main>
   <footer class="status"><span id="footer-status">Ready</span><span>•</span><span id="storage-mode">IndexedDB</span><span>•</span><span id="footer-counts"></span></footer>
 </div>
-
 <nav class="mobilenav" aria-label="Mobile">
   <a href="#/dashboard" data-nav="dashboard"><span class="mn-i">📊</span><span>Home</span></a>
   <a href="#/donations" data-nav="donations"><span class="mn-i">🧾</span><span>Receipts</span></a>
@@ -664,7 +634,6 @@ body.offline .offline-banner{display:block}
   <a href="#/till" data-nav="till"><span class="mn-i">💰</span><span>Till</span></a>
   <a href="#/expenses" data-nav="expenses"><span class="mn-i">💸</span><span>Expenses</span></a>
 </nav>
-
 <div id="menu-scrim" class="menu-scrim" hidden></div>
 <aside id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Main menu" aria-hidden="true">
   <div class="mm-head">
@@ -695,7 +664,6 @@ body.offline .offline-banner{display:block}
     <div class="mm-meta"><span id="mm-storage">IndexedDB</span> · <span id="mm-version"></span></div>
   </div>
 </aside>
-
 <div id="lock-screen" class="lock-screen" hidden aria-hidden="true">
   <div class="lock-card" role="dialog" aria-modal="true" aria-label="Unlock app">
     <div class="lock-logo">
@@ -711,7 +679,6 @@ body.offline .offline-banner{display:block}
     <button type="button" class="btn ghost sm" id="forgot-pin" style="margin-top:.75rem">Forgot PIN?</button>
   </div>
 </div>
-
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div id="overlay-root"></div>
 <div id="drawer-root"></div>
@@ -737,29 +704,13 @@ function openDB(){
   return dbp;
 }
 const localforage={
-  async getItem(k){
-    try{const db=await openDB();return await new Promise((res,rej)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>rej(r.error);});}
-    catch(e){storageMode='localStorage';const v=localStorage.getItem('dp:'+k);return v?JSON.parse(v):null;}
-  },
-  async setItem(k,v){
-    try{const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
-    catch(e){storageMode='localStorage';localStorage.setItem('dp:'+k,JSON.stringify(v));}
-    return v;
-  },
-  async removeItem(k){
-    try{const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
-    catch(e){localStorage.removeItem('dp:'+k);}
-  }
+  async getItem(k){try{const db=await openDB();return await new Promise((res,rej)=>{const r=db.transaction(STORE,'readonly').objectStore(STORE).get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>rej(r.error);});}catch(e){storageMode='localStorage';const v=localStorage.getItem('dp:'+k);return v?JSON.parse(v):null;}},
+  async setItem(k,v){try{const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){storageMode='localStorage';localStorage.setItem('dp:'+k,JSON.stringify(v));}return v;},
+  async removeItem(k){try{const db=await openDB();await new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){localStorage.removeItem('dp:'+k);}}
 };
 const cache=new Map();
-async function getStore(key,def=null){
-  try{if(cache.has(key))return cache.get(key);const v=await localforage.getItem(key);const out=v!==null?v:def;cache.set(key,out);return out;}
-  catch(e){console.error(e);App.toast('Could not load '+key,'danger');return def;}
-}
-async function setStore(key,value){
-  try{await localforage.setItem(key,value);cache.set(key,value);return value;}
-  catch(e){console.error(e);App.toast('Could not save '+key,'danger');throw e;}
-}
+async function getStore(key,def=null){try{if(cache.has(key))return cache.get(key);const v=await localforage.getItem(key);const out=v!==null?v:def;cache.set(key,out);return out;}catch(e){console.error(e);App.toast('Could not load '+key,'danger');return def;}}
+async function setStore(key,value){try{await localforage.setItem(key,value);cache.set(key,value);return value;}catch(e){console.error(e);App.toast('Could not save '+key,'danger');throw e;}}
 
 /* ================= utils ================= */
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
@@ -789,15 +740,13 @@ const CUR_WORDS={PKR:['Rupees','Paise'],INR:['Rupees','Paise'],USD:['Dollars','C
 function amountWords(p,cur='PKR'){const v=Math.max(0,Math.round(Number(p)||0)),maj=Math.floor(v/100),min=v%100;const[M,m]=CUR_WORDS[cur]||[cur,'Cents'];return `${M} ${numberToWords(maj)}`+(min?` and ${numberToWords(min)} ${m}`:'')+' Only';}
 function applyPaperSize(size){const is80=size==='80',r=document.documentElement;r.style.setProperty('--thermal-width',is80?'80mm':'58mm');r.style.setProperty('--receipt-print-width',is80?'72mm':'48mm');r.style.setProperty('--receipt-cols',is80?'48':'32');let s=document.getElementById('page-size-style');if(!s){s=document.createElement('style');s.id='page-size-style';document.head.appendChild(s);}s.textContent=`@page{size:${is80?'80mm':'58mm'} auto;margin:0;}`;}
 
+const DEFAULT_PURPOSES=['General','Building','Event','Zakat','Other'];
 const EXPENSE_CATEGORIES=['Supplies','Transport','Utilities','Rent','Salary','Food','Maintenance','Marketing','Other'];
 const EXPENSE_ICONS={'Supplies':'📦','Transport':'🚗','Utilities':'💡','Rent':'🏠','Salary':'💼','Food':'🍽️','Maintenance':'🔧','Marketing':'📣','Other':'📝'};
+function getPurposes(){return App.state.config?.purposes?.length?App.state.config.purposes:DEFAULT_PURPOSES;}
 
 /* ================= PIN + idle lock ================= */
-async function hashPin(pin){
-  const data=new TextEncoder().encode(String(pin));
-  const buf=await crypto.subtle.digest('SHA-256',data);
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
+async function hashPin(pin){const data=new TextEncoder().encode(String(pin));const buf=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}
 let isLocked=false,idleTimer=null,activityBound=false;
 function pinIsSet(){return !!App.state.config?.cashierPinHash;}
 function lockApp(){
@@ -813,42 +762,18 @@ function lockApp(){
   setTimeout(()=>pinInput.focus(),80);
   clearTimeout(idleTimer);
 }
-function unlockApp(){
-  isLocked=false;
-  const ls=document.getElementById('lock-screen');
-  ls.hidden=true;ls.setAttribute('aria-hidden','true');
-  document.body.classList.remove('locked');
-  resetIdleTimer();
-}
+function unlockApp(){isLocked=false;const ls=document.getElementById('lock-screen');ls.hidden=true;ls.setAttribute('aria-hidden','true');document.body.classList.remove('locked');resetIdleTimer();}
 async function tryUnlock(){
-  const input=document.getElementById('pin-input');
-  const status=document.getElementById('lock-status');
-  const pin=input.value.trim();
+  const input=document.getElementById('pin-input');const status=document.getElementById('lock-status');const pin=input.value.trim();
   if(!pin){status.textContent='Enter your PIN';status.style.color='var(--amber)';input.focus();return;}
   if(pin.length<4){status.textContent='PIN must be at least 4 digits';status.style.color='var(--red)';input.classList.add('shake');setTimeout(()=>input.classList.remove('shake'),400);return;}
   const hash=await hashPin(pin);
   if(hash===App.state.config.cashierPinHash){unlockApp();App.toast('Unlocked','success');}
   else{status.textContent='Incorrect PIN — try again';status.style.color='var(--red)';input.value='';input.classList.add('shake');setTimeout(()=>input.classList.remove('shake'),400);input.focus();}
 }
-function resetIdleTimer(){
-  clearTimeout(idleTimer);
-  const mins=Number(App.state.config?.idleTimeoutMinutes)||0;
-  if(!mins||!pinIsSet()||isLocked)return;
-  idleTimer=setTimeout(lockApp,mins*60*1000);
-}
-function bindActivityListeners(){
-  if(activityBound)return;activityBound=true;
-  const events=['mousedown','mousemove','keydown','touchstart','wheel','focus'];
-  const handler=()=>{if(!isLocked)resetIdleTimer();};
-  events.forEach(ev=>document.addEventListener(ev,handler,{passive:true}));
-}
-function syncLockUI(){
-  const hasPin=pinIsSet();
-  const lockBtn=document.getElementById('lock-now-btn');
-  const mmLock=document.getElementById('mm-lock');
-  if(lockBtn)lockBtn.hidden=!hasPin;
-  if(mmLock)mmLock.hidden=!hasPin;
-}
+function resetIdleTimer(){clearTimeout(idleTimer);const mins=Number(App.state.config?.idleTimeoutMinutes)||0;if(!mins||!pinIsSet()||isLocked)return;idleTimer=setTimeout(lockApp,mins*60*1000);}
+function bindActivityListeners(){if(activityBound)return;activityBound=true;const events=['mousedown','mousemove','keydown','touchstart','wheel','focus'];const handler=()=>{if(!isLocked)resetIdleTimer();};events.forEach(ev=>document.addEventListener(ev,handler,{passive:true}));}
+function syncLockUI(){const hasPin=pinIsSet();const lockBtn=document.getElementById('lock-now-btn');const mmLock=document.getElementById('mm-lock');if(lockBtn)lockBtn.hidden=!hasPin;if(mmLock)mmLock.hidden=!hasPin;}
 document.getElementById('pin-form').addEventListener('submit',e=>{e.preventDefault();tryUnlock();});
 document.getElementById('forgot-pin').addEventListener('click',()=>{
   modal({title:'🔑 Forgot PIN?',body:`<div class="alert danger"><b>Warning:</b> There is no PIN recovery. To regain access you must wipe all data on this device and restore from a backup.</div><div class="field"><label>Type <code>WIPE</code> to continue</label><input id="wipe-pin-confirm" autocomplete="off"></div>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-w disabled>Wipe &amp; Reset</button>`,onMount(el,close){
@@ -878,14 +803,14 @@ function trapFocus(root,e){const f=focusables(root);if(!f.length)return;const fi
 /* ================= seed ================= */
 function at(days,h,m){const d=new Date();d.setDate(d.getDate()-days);d.setHours(h,m,0,0);return d.toISOString();}
 function seedData(){
-  const cfg={orgName:'Al-Noor Welfare Trust',address:'12 Shahrah-e-Quaid, Karachi',phone:'+92 21 3456 7890',regNo:'REG-KHI-2019-0442',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',expensePrefix:'EXP',footerText:'JazakAllah Khair — your gift changes lives.',enableQR:true,qrBaseUrl:'https://alnoor.example.org/verify/',cashierName:'Ayesha Khan',nextDonorSeq:7,nextReceiptSeq:13,nextMemberSeq:1,nextExpenseSeq:6,quickAmounts:[100,500,1000,2500,5000],savedViews:[],cardTheme:'forest',cashierPinHash:null,idleTimeoutMinutes:0};
+  const cfg={orgName:'Al-Noor Welfare Trust',address:'12 Shahrah-e-Quaid, Karachi',phone:'+92 21 3456 7890',regNo:'REG-KHI-2019-0442',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',expensePrefix:'EXP',footerText:'JazakAllah Khair — your gift changes lives.',enableQR:true,qrBaseUrl:'https://alnoor.example.org/verify/',cashierName:'Ayesha Khan',nextDonorSeq:7,nextReceiptSeq:13,nextMemberSeq:1,nextExpenseSeq:6,purposes:[...DEFAULT_PURPOSES],quickAmounts:[100,500,1000,2500,5000],savedViews:[],cardTheme:'forest',cashierPinHash:null,idleTimeoutMinutes:0};
   const donors=[
-    {id:'d1',donorCode:'DNR-2026-0001',memberNo:'MEM-2026-0001',name:'Imran Sheikh',phone:'+923001234567',email:'imran@example.com',address:'Block 4, Gulshan',notes:'Prefers evening pickup',photoUrl:'',createdAt:at(40,10,0),memberSince:at(40,10,0)},
-    {id:'d2',donorCode:'DNR-2026-0002',memberNo:'MEM-2026-0002',name:'Fatima Noor',phone:'+923219876543',email:'fatima@example.com',address:'DHA Phase 2',notes:'',photoUrl:'',createdAt:at(35,11,20),memberSince:at(35,11,20)},
-    {id:'d3',donorCode:'DNR-2026-0003',memberNo:'MEM-2026-0003',name:'Bilal Ahmed',phone:'03331234567',email:'',address:'North Nazimabad',notes:'Cheque donor',photoUrl:'',createdAt:at(28,15,5),memberSince:at(28,15,5)},
-    {id:'d4',donorCode:'DNR-2026-0004',memberNo:'MEM-2026-0004',name:'Sana Tariq',phone:'+923451112223',email:'sana@example.com',address:'Clifton',notes:'',photoUrl:'',createdAt:at(21,9,45),memberSince:at(21,9,45)},
-    {id:'d5',donorCode:'DNR-2026-0005',memberNo:'MEM-2026-0005',name:'Usman Ghani',phone:'03001234567',email:'usman@example.com',address:'Malir',notes:'',photoUrl:'',createdAt:at(14,13,10),memberSince:at(14,13,10)},
-    {id:'d6',donorCode:'DNR-2026-0006',memberNo:'MEM-2026-0006',name:'Hira Qureshi',phone:'+923115556667',email:'hira@example.com',address:'PECHS',notes:'',photoUrl:'',createdAt:at(7,16,30),memberSince:at(7,16,30)}
+    {id:'d1',donorCode:'DNR-2026-0001',memberNo:'MEM-2026-0001',name:'Imran Sheikh',phone:'+923001234567',email:'imran@example.com',idCardNumber:'42101-1234567-1',address:'Block 4, Gulshan',notes:'Prefers evening pickup',photoUrl:'',createdAt:at(40,10,0),memberSince:at(40,10,0)},
+    {id:'d2',donorCode:'DNR-2026-0002',memberNo:'MEM-2026-0002',name:'Fatima Noor',phone:'+923219876543',email:'fatima@example.com',idCardNumber:'42101-2345678-2',address:'DHA Phase 2',notes:'',photoUrl:'',createdAt:at(35,11,20),memberSince:at(35,11,20)},
+    {id:'d3',donorCode:'DNR-2026-0003',memberNo:'MEM-2026-0003',name:'Bilal Ahmed',phone:'03331234567',email:'',idCardNumber:'42101-3456789-3',address:'North Nazimabad',notes:'Cheque donor',photoUrl:'',createdAt:at(28,15,5),memberSince:at(28,15,5)},
+    {id:'d4',donorCode:'DNR-2026-0004',memberNo:'MEM-2026-0004',name:'Sana Tariq',phone:'+923451112223',email:'sana@example.com',idCardNumber:'42101-4567890-4',address:'Clifton',notes:'',photoUrl:'',createdAt:at(21,9,45),memberSince:at(21,9,45)},
+    {id:'d5',donorCode:'DNR-2026-0005',memberNo:'MEM-2026-0005',name:'Usman Ghani',phone:'03001234567',email:'usman@example.com',idCardNumber:'42101-5678901-5',address:'Malir',notes:'',photoUrl:'',createdAt:at(14,13,10),memberSince:at(14,13,10)},
+    {id:'d6',donorCode:'DNR-2026-0006',memberNo:'MEM-2026-0006',name:'Hira Qureshi',phone:'+923115556667',email:'hira@example.com',idCardNumber:'42101-6789012-6',address:'PECHS',notes:'',photoUrl:'',createdAt:at(7,16,30),memberSince:at(7,16,30)}
   ];
   const mk=(n,donorId,donorName,amount,purpose,mode,days,h,m,status='active',voidReason='',till=null)=>({id:'don'+n,receiptNo:`RCPT-${dateStamp(new Date(at(days,h,m)))}-${pad(n)}`,donorId,donorName,amount,purpose,paymentMode:mode,notes:mode==='Cheque'?'Cheque #00'+(120+n):'',cashier:'Ayesha Khan',tillSessionId:till,createdAt:at(days,h,m),status,voidReason});
   const donations=[
@@ -920,24 +845,24 @@ function seedData(){
 async function initData(){
   let cfg=await getStore('config');
   if(!cfg){const s=seedData();for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,s[k]);return s;}
+  if(cfg.wiped){return{config:cfg,donors:[],donations:[],tillSessions:[],expenses:[]};}
   for(const k of['donors','donations','tillSessions','expenses']){const v=await getStore(k);if(!Array.isArray(v))await setStore(k,[]);}
-  if(!cfg.nextMemberSeq){cfg.nextMemberSeq=1;await setStore('config',cfg);}
-  if(!cfg.cardTheme){cfg.cardTheme='forest';await setStore('config',cfg);}
-  if(!cfg.nextExpenseSeq){cfg.nextExpenseSeq=1;await setStore('config',cfg);}
-  if(!cfg.expensePrefix){cfg.expensePrefix='EXP';await setStore('config',cfg);}
+  let changed=false;
+  if(!cfg.nextMemberSeq){cfg.nextMemberSeq=1;changed=true;}
+  if(!cfg.cardTheme){cfg.cardTheme='forest';changed=true;}
+  if(!cfg.nextExpenseSeq){cfg.nextExpenseSeq=1;changed=true;}
+  if(!cfg.expensePrefix){cfg.expensePrefix='EXP';changed=true;}
+  if(!cfg.purposes||!cfg.purposes.length){cfg.purposes=[...DEFAULT_PURPOSES];changed=true;}
+  if(changed)await setStore('config',cfg);
   return{config:cfg,donors:await getStore('donors',[]),donations:await getStore('donations',[]),tillSessions:await getStore('tillSessions',[]),expenses:await getStore('expenses',[])};
 }
 
 /* ================= app namespace ================= */
 window.App={
-  version:'3.3.1',
+  version:'3.4.1',
   state:{config:null,donors:[],donations:[],tillSessions:[],expenses:[],online:navigator.onLine,route:'dashboard'},
   ui:{donations:{q:'',from:'',to:'',mode:'',purpose:'',status:'',sort:'date',dir:'desc',selected:new Set()},donors:{q:''},donate:{amount:'',donorId:null},expenses:{q:'',from:'',to:'',category:'',mode:'',status:''}},
-  toast(msg,type='info',action=null){
-    const el=document.createElement('div');el.className='toast '+type;el.innerHTML=`<span>${esc(msg)}</span>`;
-    if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.fn();el.remove();};el.appendChild(b);}
-    document.getElementById('toasts').appendChild(el);setTimeout(()=>el.remove(),action?8000:3500);
-  },
+  toast(msg,type='info',action=null){const el=document.createElement('div');el.className='toast '+type;el.innerHTML=`<span>${esc(msg)}</span>`;if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.fn();el.remove();};el.appendChild(b);}document.getElementById('toasts').appendChild(el);setTimeout(()=>el.remove(),action?8000:3500);},
   navigate(h){location.hash=h;},
   refresh(){router();},
   openTill(){return App.state.tillSessions.find(s=>s.status==='open')||null;},
@@ -1020,7 +945,7 @@ async function buildReceipt(d,cfg,donor,cols,o={}){
   if(o.link!==false&&cfg.enableQR&&cfg.qrBaseUrl){
     const verifyUrl=cfg.qrBaseUrl+d.receiptNo;
     try{
-      const qrDataUrl=await QRCode.toDataURL(verifyUrl,{width:256,margin:1,color:{dark:'#000000',light:'#ffffff'}});
+      const qrDataUrl=await QRCode.toDataURL(verifyUrl,{width:256,margin:1,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#ffffff'}});
       L.push({html:`<div class="r-qr"><img src="${qrDataUrl}" alt="QR"></div>`});
       center(verifyUrl,'r-dim');
     }catch(e){console.warn('QR generation failed:',e);center(verifyUrl,'r-dim');}
@@ -1037,6 +962,7 @@ function buildZReport(s,cfg,cols){
   const ds=App.state.donations.filter(d=>d.tillSessionId===s.id&&d.status==='active');
   const cash=ds.filter(d=>d.paymentMode==='Cash').reduce((a,d)=>a+d.amount,0);
   const cheque=ds.filter(d=>d.paymentMode==='Cheque').reduce((a,d)=>a+d.amount,0);
+  if(cfg.logoDataUrl)L.push({html:`<div class="r-logo"><img src="${cfg.logoDataUrl}" alt=""></div>`});
   center(cfg.orgName,'r-bold');center('Z-REPORT / TILL CLOSE','r-bold');sep('=');
   row('Session',s.id);row('Opened',fmtDT(s.openedAt));row('By',s.openedBy);
   if(s.closedAt){row('Closed',fmtDT(s.closedAt));row('By',s.closedBy||'');}
@@ -1046,7 +972,7 @@ function buildZReport(s,cfg,cols){
   if(s.actualClosingCash!=null){row('Counted',money2(s.actualClosingCash,cfg.currency));row('Variance',money2(s.variance,cfg.currency),'r-bold');}
   sep('-');row('Receipts',String(ds.length));row('Cash rcpts',String(ds.filter(d=>d.paymentMode==='Cash').length));row('Cheque rcpts',String(ds.filter(d=>d.paymentMode==='Cheque').length));
   sep('=');center('End of report','r-dim');
-  return{html:L.map(l=>`<div class="r-row ${l.cls}">${esc(l.t)}</div>`).join(''),text:L.map(l=>l.t).join('\n')};
+  return{html:L.map(l=>`<div class="r-row ${l.cls}">${esc(l.t)}</div>`).join(''),text:L.filter(l=>!l.html).map(l=>l.t).join('\n')};
 }
 
 function renderPrint(html,opts){
@@ -1059,19 +985,36 @@ async function printHTML(html,opts){await renderPrint(html,opts);const target=do
 async function printDonation(d,opts){const cfg=App.state.config;const donor=d.donorId?App.state.donors.find(x=>x.id===d.donorId):null;const cols=opts.paper==='80'?48:32;const r=await buildReceipt(d,cfg,donor,cols,opts);await printHTML(r.html,opts);}
 async function printSession(s,opts){const cols=opts.paper==='80'?48:32;const r=buildZReport(s,App.state.config,cols);await printHTML(r.html,opts);}
 
+async function renderReceiptToCanvas(d,opts={}){
+  const cfg=App.state.config;
+  const donor=d.donorId?App.state.donors.find(x=>x.id===d.donorId):null;
+  const r=await buildReceipt(d,cfg,donor,32,{...opts,link:false});
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+  const scale=2;
+  const width=320*scale;
+  const lineHeight=16*scale;
+  const padding=20*scale;
+  const lines=r.text.split('\n');
+  const height=(lines.length*lineHeight)+(padding*2);
+  canvas.width=width;canvas.height=height;
+  ctx.fillStyle='#fbf7ee';ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#14100c';
+  ctx.font=`${12*scale}px "Courier New", monospace`;
+  ctx.textBaseline='top';
+  lines.forEach((line,i)=>{ctx.fillText(line,padding,padding+(i*lineHeight));});
+  return new Promise(resolve=>{canvas.toBlob(blob=>{resolve({blob,canvas});},'image/png');});
+}
+
 function showCopyFeedback(){
-  const feedback=document.createElement('div');
-  feedback.className='copy-feedback';feedback.textContent='✓ Copied to clipboard';
-  document.body.appendChild(feedback);
-  setTimeout(()=>feedback.remove(),2000);
-  App.toast('Receipt text copied','success');
+  const feedback=document.createElement('div');feedback.className='copy-feedback';feedback.textContent='✓ Copied to clipboard';
+  document.body.appendChild(feedback);setTimeout(()=>feedback.remove(),2000);App.toast('Receipt text copied','success');
 }
 
 function showShareSheet(text){
   const sheet=document.createElement('div');sheet.className='share-sheet';
   sheet.innerHTML=`<div class="share-sheet-header"><div class="share-sheet-title">Share Receipt</div><button class="btn sm ghost" id="share-close">✕</button></div><div class="share-options"><div class="share-option" data-share="whatsapp"><div class="share-option-icon" style="background:#25D366;color:#fff;">💬</div><div class="share-option-label">WhatsApp</div></div><div class="share-option" data-share="email"><div class="share-option-icon" style="background:#EA4335;color:#fff;">📧</div><div class="share-option-label">Email</div></div><div class="share-option" data-share="sms"><div class="share-option-icon" style="background:#34B7F1;color:#fff;">💭</div><div class="share-option-label">SMS</div></div><div class="share-option" data-share="copy"><div class="share-option-icon" style="background:var(--green3);color:#fff;">📋</div><div class="share-option-label">Copy</div></div></div>`;
-  document.body.appendChild(sheet);
-  requestAnimationFrame(()=>sheet.classList.add('open'));
+  document.body.appendChild(sheet);requestAnimationFrame(()=>sheet.classList.add('open'));
   const close=()=>{sheet.classList.remove('open');setTimeout(()=>sheet.remove(),300);};
   sheet.querySelector('#share-close').onclick=close;
   sheet.onclick=e=>{if(e.target===sheet)close();};
@@ -1083,6 +1026,40 @@ function showShareSheet(text){
         case 'email':window.open(`mailto:?subject=Donation Receipt&body=${encoded}`,'_blank');break;
         case 'sms':window.open(`sms:?body=${encoded}`,'_blank');break;
         case 'copy':navigator.clipboard.writeText(text).then(()=>{showCopyFeedback();});break;
+      }
+      close();
+    };
+  });
+}
+
+function showShareSheetWithImage(text,file,blob){
+  const sheet=document.createElement('div');sheet.className='share-sheet';
+  sheet.innerHTML=`<div class="share-sheet-header"><div class="share-sheet-title">Share Receipt</div><button class="btn sm ghost" id="share-close">✕</button></div><div class="share-options"><div class="share-option" data-share="whatsapp"><div class="share-option-icon" style="background:#25D366;color:#fff;">💬</div><div class="share-option-label">WhatsApp</div></div><div class="share-option" data-share="download"><div class="share-option-icon" style="background:var(--green3);color:#fff;">⬇</div><div class="share-option-label">Download Image</div></div><div class="share-option" data-share="copy"><div class="share-option-icon" style="background:#34B7F1;color:#fff;">📋</div><div class="share-option-label">Copy Text</div></div></div>`;
+  document.body.appendChild(sheet);requestAnimationFrame(()=>sheet.classList.add('open'));
+  const close=()=>{sheet.classList.remove('open');setTimeout(()=>sheet.remove(),300);};
+  sheet.querySelector('#share-close').onclick=close;
+  sheet.onclick=e=>{if(e.target===sheet)close();};
+  sheet.querySelectorAll('[data-share]').forEach(opt=>{
+    opt.onclick=async()=>{
+      const type=opt.dataset.share;
+      switch(type){
+        case 'whatsapp':
+          const url=URL.createObjectURL(blob);
+          const a=document.createElement('a');a.href=url;a.download=file.name;a.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1000);
+          window.open(`https://wa.me/?text=${encodeURIComponent(text+'\n\n[Receipt image downloaded — please attach it manually]')}`,'_blank');
+          App.toast('Image downloaded. Share it on WhatsApp.','info');
+          break;
+        case 'download':
+          const dlUrl=URL.createObjectURL(blob);
+          const dlA=document.createElement('a');dlA.href=dlUrl;dlA.download=file.name;dlA.click();
+          setTimeout(()=>URL.revokeObjectURL(dlUrl),1000);
+          App.toast('Receipt image downloaded','success');
+          break;
+        case 'copy':
+          try{await navigator.clipboard.writeText(text);showCopyFeedback();}
+          catch(_){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();showCopyFeedback();}
+          break;
       }
       close();
     };
@@ -1125,8 +1102,18 @@ function openReceiptPreview(d){
     el.querySelector('[data-print]').onclick=()=>printDonation(d,st);
     el.querySelector('[data-share]').onclick=async()=>{
       const text=`🧾 Donation Receipt\n${d.receiptNo}\n${money2(d.amount,cfg.currency)}\nDonor: ${d.donorName}\nPurpose: ${d.purpose}\nDate: ${fmtDT(d.createdAt)}\n${cfg.qrBaseUrl||''}${d.receiptNo}`;
-      if(navigator.share){try{await navigator.share({title:'Donation Receipt',text});App.toast('Shared successfully','success');return;}catch(e){if(e.name==='AbortError')return;}}
-      showShareSheet(text);
+      try{
+        const {blob}=await renderReceiptToCanvas(d,st);
+        const file=new File([blob],`receipt-${d.receiptNo}.png`,{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          try{await navigator.share({title:'Donation Receipt',text,files:[file]});App.toast('Receipt shared','success');return;}catch(e){if(e.name==='AbortError')return;}
+        }
+        showShareSheetWithImage(text,file,blob);
+      }catch(e){
+        console.warn('Image generation failed, falling back to text:',e);
+        if(navigator.share){try{await navigator.share({title:'Donation Receipt',text});App.toast('Shared successfully','success');return;}catch(err){if(err.name==='AbortError')return;}}
+        showShareSheet(text);
+      }
     };
     draw();
   }});
@@ -1431,20 +1418,79 @@ async function printCollectionReport(filters){
   window.print();
 }
 
-/* ================= donor member card ================= */
-async function ensureMemberNo(donor){
-  if(donor.memberNo)return donor;
+async function printZReportA4(sessionId){
+  const s=App.state.tillSessions.find(x=>x.id===sessionId);
+  if(!s){App.toast('Session not found','warning');return;}
   const cfg=App.state.config;
-  const seq=Number(cfg.nextMemberSeq)||1;
-  donor.memberNo=`MEM-${new Date().getFullYear()}-${pad(seq)}`;
-  donor.memberSince=nowISO();
-  cfg.nextMemberSeq=seq+1;
-  await setStore('config',cfg);
-  await persistDonors();
-  App.state.config=cfg;
-  return donor;
+  const ds=App.state.donations.filter(d=>d.tillSessionId===s.id&&d.status==='active');
+  const cash=ds.filter(d=>d.paymentMode==='Cash').reduce((a,d)=>a+d.amount,0);
+  const cheque=ds.filter(d=>d.paymentMode==='Cheque').reduce((a,d)=>a+d.amount,0);
+  const expected=s.openingCash+s.cashIn-s.cashOut+cash;
+  const html=`
+    <div class="report-header">
+      ${cfg.logoDataUrl?`<img src="${cfg.logoDataUrl}" class="report-logo" alt="Logo">`:''}
+      <div class="report-org-name">${esc(cfg.orgName)}</div>
+      <div class="report-org-details">
+        ${cfg.address?esc(cfg.address)+'<br>':''}
+        ${cfg.phone?'Phone: '+esc(cfg.phone):''}
+        ${cfg.phone&&cfg.regNo?' | ':''}
+        ${cfg.regNo?'Reg: '+esc(cfg.regNo):''}
+      </div>
+    </div>
+    <div class="report-title">Z-REPORT / TILL CLOSE</div>
+    <div class="report-period">Session: ${esc(s.id)}</div>
+    <div class="report-summary">
+      <div class="summary-box">
+        <div class="summary-title">Session Details</div>
+        <div class="summary-row"><span>Opened:</span><span>${fmtDT(s.openedAt)}</span></div>
+        <div class="summary-row"><span>By:</span><span>${esc(s.openedBy)}</span></div>
+        ${s.closedAt?`<div class="summary-row"><span>Closed:</span><span>${fmtDT(s.closedAt)}</span></div>`:''}
+        ${s.closedBy?`<div class="summary-row"><span>By:</span><span>${esc(s.closedBy)}</span></div>`:''}
+      </div>
+      <div class="summary-box">
+        <div class="summary-title">Cash Summary</div>
+        <div class="summary-row"><span>Opening Cash:</span><span>${money2(s.openingCash,cfg.currency)}</span></div>
+        <div class="summary-row"><span>Cash Sales:</span><span>${money2(cash,cfg.currency)}</span></div>
+        <div class="summary-row"><span>Cheques:</span><span>${money2(cheque,cfg.currency)}</span></div>
+        <div class="summary-row"><span>Cash In:</span><span>${money2(s.cashIn,cfg.currency)}</span></div>
+        <div class="summary-row"><span>Cash Out:</span><span>${money2(s.cashOut,cfg.currency)}</span></div>
+        <div class="summary-row total"><span>Expected:</span><span>${money2(s.expectedClosingCash||expected,cfg.currency)}</span></div>
+        ${s.actualClosingCash!=null?`<div class="summary-row"><span>Counted:</span><span>${money2(s.actualClosingCash,cfg.currency)}</span></div><div class="summary-row ${s.variance===0?'':'negative'}"><span>Variance:</span><span>${money2(s.variance,cfg.currency)}</span></div>`:''}
+      </div>
+    </div>
+    ${s.transactions&&s.transactions.length?`
+    <table class="report-table">
+      <caption style="text-align:left;font-weight:700;padding:8px 0;color:#0b3d2e;font-size:12px">CASH MOVEMENTS</caption>
+      <thead><tr><th style="width:20%">Type</th><th style="width:40%">Reason</th><th style="width:20%">Time</th><th style="width:20%;text-align:right">Amount</th></tr></thead>
+      <tbody>
+        ${s.transactions.map(tr=>`<tr><td><span class="badge ${tr.type==='in'?'green':'amber'}">${tr.type.toUpperCase()}</span></td><td>${esc(tr.reason)}</td><td class="date">${fmtTime(tr.at)}</td><td class="amount">${money(tr.amount,cfg.currency)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    `:''}
+    ${ds.length?`
+    <table class="report-table">
+      <caption style="text-align:left;font-weight:700;padding:8px 0;color:#0b3d2e;font-size:12px">SESSION RECEIPTS (${ds.length})</caption>
+      <thead><tr><th style="width:15%">Receipt #</th><th style="width:20%">Date</th><th style="width:25%">Donor</th><th style="width:15%">Purpose</th><th style="width:10%">Mode</th><th style="width:15%;text-align:right">Amount</th></tr></thead>
+      <tbody>
+        ${ds.map(d=>`<tr><td>${esc(d.receiptNo)}</td><td class="date">${fmtDT(d.createdAt)}</td><td>${esc(d.donorName)}</td><td>${esc(d.purpose||'General')}</td><td>${esc(d.paymentMode)}</td><td class="amount">${money(d.amount,cfg.currency)}</td></tr>`).join('')}
+        <tr class="report-total-row"><td colspan="5" style="text-align:right">TOTAL:</td><td class="amount">${money(cash+cheque,cfg.currency)}</td></tr>
+      </tbody>
+    </table>
+    `:''}
+    <div class="report-footer">
+      <div>Generated: ${fmtDT(nowISO())}</div>
+      <div>Cashier: ${esc(cfg.cashierName)}</div>
+      <div>Session: ${esc(s.id)}</div>
+    </div>
+  `;
+  const target=document.getElementById('report-print');
+  target.innerHTML=html;
+  const cleanup=()=>{target.innerHTML='';};
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.print();
 }
 
+/* ================= donor member card ================= */
 function buildCardHTML(d,cfg,o={}){
   const themes={forest:'linear-gradient(135deg,#0b3d2e 0%,#12563f 45%,#1c7a55 100%)',amber:'linear-gradient(135deg,#78350f 0%,#92400e 45%,#b45309 100%)',royal:'linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 45%,#2563eb 100%)',crimson:'linear-gradient(135deg,#7f1d1d 0%,#991b1b 45%,#dc2626 100%)',slate:'linear-gradient(135deg,#1e293b 0%,#334155 45%,#475569 100%)'};
   const bg=themes[o.theme||cfg.cardTheme]||themes.forest;
@@ -1455,7 +1501,7 @@ function buildCardHTML(d,cfg,o={}){
   const initials=d.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   const photoHtml=d.photoUrl?`<img class="dc-photo" src="${d.photoUrl}" alt="">`:`<div class="dc-photo">${esc(initials)}</div>`;
   return `<div class="donor-card" style="background:${bg}">
-    <div class="dc-top"><div class="dc-org">${esc(cfg.orgName)}<small>${esc(cfg.regNo||'Registered Charity')}</small></div><div class="dc-chip"></div></div>
+    <div class="dc-top">${cfg.logoDataUrl?`<img src="${cfg.logoDataUrl}" class="dc-card-logo" alt="">`:''}<div class="dc-org">${esc(cfg.orgName)}<small>${esc(cfg.regNo||'Registered Charity')}</small></div><div class="dc-chip"></div></div>
     <div class="dc-valid">MEMBER<small>${esc(lastDate)}</small></div>
     <div class="dc-body">${photoHtml}<div class="dc-info"><div class="dc-name">${esc(d.name)}</div><div class="dc-code">${esc(d.donorCode)}</div><div class="dc-total">${active.length} gifts · ${money(total,cfg.currency)}</div></div></div>
     <div class="dc-bottom"><div class="dc-member"><small>MEMBERSHIP NO.</small>${esc(d.memberNo||'—')}</div><div class="dc-qr" data-qr="${esc(qrText)}"><img alt="QR"></div></div>
@@ -1464,11 +1510,15 @@ function buildCardHTML(d,cfg,o={}){
 
 async function fillCardQR(container){
   const el=container.querySelector('[data-qr]');
-  if(!el||typeof QRCode==='undefined')return;
+  if(!el)return;
+  const qrText=el.dataset.qr;
+  if(!qrText){console.warn('No QR text provided');return;}
+  if(typeof QRCode==='undefined'){console.warn('QRCode library not loaded');const img=el.querySelector('img');if(img)img.alt='QR unavailable';return;}
   try{
-    const url=await QRCode.toDataURL(el.dataset.qr,{width:200,margin:1,color:{dark:'#000000',light:'#ffffff'}});
-    el.querySelector('img').src=url;
-  }catch(e){console.warn('Card QR failed:',e);}
+    const url=await QRCode.toDataURL(qrText,{width:256,margin:2,errorCorrectionLevel:'M',color:{dark:'#000000',light:'#ffffff'}});
+    const img=el.querySelector('img');
+    if(img){img.src=url;img.alt='QR Code';}
+  }catch(e){console.error('Card QR generation failed:',e);const img=el.querySelector('img');if(img)img.alt='QR failed';}
 }
 
 async function printDonorCard(d,opts={}){
@@ -1654,7 +1704,7 @@ async function deleteDonor(id){
 }
 function backupJSON(){
   const data={config:App.state.config,donors:App.state.donors,donations:App.state.donations,tillSessions:App.state.tillSessions,expenses:App.state.expenses};
-  download(JSON.stringify({app:'DonationPOS',schema:4,exportedAt:nowISO(),counts:{donors:data.donors.length,donations:data.donations.length,tillSessions:data.tillSessions.length,expenses:data.expenses.length},data},null,2),`donationpos-backup-${stampFile()}.json`);
+  download(JSON.stringify({app:'DonationPOS',schema:5,exportedAt:nowISO(),counts:{donors:data.donors.length,donations:data.donations.length,tillSessions:data.tillSessions.length,expenses:data.expenses.length},data},null,2),`donationpos-backup-${stampFile()}.json`);
   App.toast('Backup downloaded','success');
 }
 
@@ -1689,11 +1739,18 @@ async function screenDashboard(){
   <div class="card" style="margin-top:1rem"><div class="hd">🧾 Recent Receipts</div>
     ${recent.length?`<div class="list">${recent.map(d=>`<div class="item" data-open="${d.id}"><div style="min-width:0"><div class="t mono">${esc(d.receiptNo)}</div><div class="s">${esc(d.donorName)} · ${esc(d.purpose)} · ${fmtTime(d.createdAt)}</div></div><div class="amt">${money(d.amount,App.state.config.currency)}</div></div>`).join('')}</div>`:empty('🧾','No donations yet.','<a class="btn primary" href="#/donate">Record First Donation</a>')}
   </div>`;
-  app.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openDonationDrawer(el.dataset.open));
+  app.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{
+    const id=el.dataset.open;
+    const donation=App.state.donations.find(d=>d.id===id);
+    if(donation){openDonationDrawer(id);}
+    else{App.toast('Receipt not found','warning');}
+  });
 }
 
 async function screenDonate(){
   const cfg=App.state.config,t=App.openTill();const ui=App.ui.donate;const presets=cfg.quickAmounts||[100,500,1000];
+  const purposes=getPurposes();
+  const purposeOptions=purposes.map(p=>`<option>${esc(p)}</option>`).join('');
   app.innerHTML=head('Quick Donate',t?`Till Open · ${esc(t.openedBy)}`:'No till open — you can still record with override',`<span class="badge ${t?'green':'amber'}">${t?'Till Open':'Till Closed'}</span>`)+`
   <div class="pos">
     <div class="card"><div class="hd">💵 Amount</div><div class="bd">
@@ -1706,7 +1763,7 @@ async function screenDonate(){
       <div class="card" style="margin-bottom:1rem"><div class="hd">👤 Donor</div><div class="bd"><div id="donor-area"></div></div></div>
       <div class="card"><div class="hd">📋 Details</div><div class="bd">
         <div class="grid cols-2">
-          <div class="field"><label for="purpose">Purpose</label><select id="purpose"><option>General</option><option>Building</option><option>Event</option><option>Zakat</option><option>Other</option></select><input id="purpose-other" placeholder="Specify purpose…" style="margin-top:.4rem;display:none"></div>
+          <div class="field"><label for="purpose">Purpose</label><select id="purpose">${purposeOptions}</select><input id="purpose-other" placeholder="Specify purpose…" style="margin-top:.4rem;display:none"></div>
           <div class="field"><label>Payment Mode</label><div class="pay"><label><input type="radio" name="mode" value="Cash" checked><span>💵 Cash</span></label><label><input type="radio" name="mode" value="Cheque"><span>🏦 Cheque</span></label></div></div>
         </div>
         <div class="field"><label for="notes">Notes / Cheque Number</label><textarea id="notes" rows="2" maxlength="200"></textarea></div>
@@ -1730,7 +1787,7 @@ async function screenDonate(){
     else{area.innerHTML=`<div style="display:flex;gap:.4rem;align-items:stretch"><input id="dq" placeholder="Search donor by name, phone or code…" autocomplete="off" style="flex:1"><button type="button" class="scan-btn" id="scan-donor" aria-label="Scan donor card QR"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h7"/></svg>Scan</button></div><div id="dres"></div><p class="small muted" style="margin:.4rem 0 0">No selection = Walk-in (anonymous). <a href="#/donors">Register a donor</a></p>`;
       const dq=$('#dq'),res=$('#dres');
       dq.oninput=debounce(()=>{const q=dq.value.trim().toLowerCase(),pk=q.replace(/\D/g,'');if(!q){res.innerHTML='';return;}
-        const hits=App.state.donors.filter(d=>d.name.toLowerCase().includes(q)||d.donorCode.toLowerCase().includes(q)||(d.memberNo||'').toLowerCase().includes(q)||(pk.length>=3&&String(d.phone||'').replace(/\D/g,'').includes(pk))).slice(0,6);
+        const hits=App.state.donors.filter(d=>d.name.toLowerCase().includes(q)||d.donorCode.toLowerCase().includes(q)||(d.memberNo||'').toLowerCase().includes(q)||(d.idCardNumber||'').toLowerCase().includes(q)||(pk.length>=3&&String(d.phone||'').replace(/\D/g,'').includes(pk))).slice(0,6);
         res.innerHTML=hits.length?`<div class="results list">${hits.map(d=>`<div class="item" data-pick="${d.id}"><div style="min-width:0"><div class="t">${esc(d.name)}</div><div class="s">${esc(d.donorCode)}${d.memberNo?' · '+esc(d.memberNo):''} · ${esc(d.phone||'')}</div></div></div>`).join('')}</div>`:`<div class="results"><div class="empty" style="padding:.8rem">No matches — walk-in or register first.</div></div>`;
         res.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{ui.donorId=el.dataset.pick;drawDonor();});});
       const scanBtn=app.querySelector('#scan-donor');
@@ -1766,6 +1823,7 @@ function donorForm(donor,onSaved){
   modal({title:donor?'Edit '+esc(d.donorCode):'Register Donor',body:`
     <div class="field"><label>Full Name *</label><input id="f-name" required maxlength="80" value="${esc(d.name||'')}"></div>
     <div class="grid cols-2"><div class="field"><label>Phone</label><input id="f-phone" type="tel" value="${esc(d.phone||'')}"></div><div class="field"><label>Email</label><input id="f-email" type="email" value="${esc(d.email||'')}"></div></div>
+    <div class="field"><label>ID Card Number (CNIC/National ID)</label><input id="f-idcard" maxlength="20" value="${esc(d.idCardNumber||'')}" placeholder="e.g. 12345-6789012-3"></div>
     <div class="field"><label>Address</label><textarea id="f-address" rows="2">${esc(d.address||'')}</textarea></div>
     <div class="field"><label>Notes</label><textarea id="f-notes" rows="2">${esc(d.notes||'')}</textarea></div>
     <div id="dup" class="alert warn" style="display:none"></div>`,
@@ -1775,7 +1833,7 @@ function donorForm(donor,onSaved){
       el.querySelectorAll('input,textarea').forEach(i=>i.oninput=()=>{armed=false;saveBtn.textContent='Save Donor';el.querySelector('#dup').style.display='none';});
       saveBtn.onclick=async()=>{
         const name=el.querySelector('#f-name').value.trim();if(!name){App.toast('Name is required','warning');return;}
-        const vals={name,phone:el.querySelector('#f-phone').value.trim(),email:el.querySelector('#f-email').value.trim(),address:el.querySelector('#f-address').value.trim(),notes:el.querySelector('#f-notes').value.trim()};
+        const vals={name,phone:el.querySelector('#f-phone').value.trim(),email:el.querySelector('#f-email').value.trim(),idCardNumber:el.querySelector('#f-idcard').value.trim(),address:el.querySelector('#f-address').value.trim(),notes:el.querySelector('#f-notes').value.trim()};
         if(!armed){const pk=phoneKey(vals.phone),ek=emailKey(vals.email);const dups=App.state.donors.filter(x=>x.id!==d.id&&((pk&&phoneKey(x.phone)===pk)||(ek&&emailKey(x.email)===ek)));
           if(dups.length){armed=true;const dup=el.querySelector('#dup');dup.style.display='block';dup.innerHTML='<b>Possible duplicate:</b> '+dups.slice(0,3).map(x=>esc(x.name)+' ('+esc(x.donorCode)+')').join(', ')+'. Click Save again to override.';saveBtn.textContent='Save Anyway';return;}}
         if(d.id){Object.assign(d,vals,{updatedAt:nowISO()});await persistDonors();App.toast('Donor updated','success');}
@@ -1788,13 +1846,13 @@ async function screenDonors(params){
   if(params.id)return screenDonorHistory(params.id);
   const q=App.ui.donors.q;
   app.innerHTML=head('Donors',`${App.state.donors.length} registered`,`<button class="btn primary" id="add">👤 Add Donor</button>`)+`
-  <div class="card"><div class="toolbar"><div class="field grow"><label>Search</label><input id="q" type="search" placeholder="Name, phone, code or email…" value="${esc(q)}"></div></div><div id="list"></div></div>`;
+  <div class="card"><div class="toolbar"><div class="field grow"><label>Search</label><input id="q" type="search" placeholder="Name, phone, code, ID card or email…" value="${esc(q)}"></div></div><div id="list"></div></div>`;
   const list=app.querySelector('#list');
   const draw=()=>{const t=App.ui.donors.q.trim().toLowerCase(),pk=t.replace(/\D/g,'');
-    const rows=App.state.donors.filter(d=>!t||d.name.toLowerCase().includes(t)||d.donorCode.toLowerCase().includes(t)||(d.memberNo||'').toLowerCase().includes(t)||(d.email||'').toLowerCase().includes(t)||(pk.length>=3&&String(d.phone||'').replace(/\D/g,'').includes(pk))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+    const rows=App.state.donors.filter(d=>!t||d.name.toLowerCase().includes(t)||d.donorCode.toLowerCase().includes(t)||(d.memberNo||'').toLowerCase().includes(t)||(d.email||'').toLowerCase().includes(t)||(d.idCardNumber||'').toLowerCase().includes(t)||(pk.length>=3&&String(d.phone||'').replace(/\D/g,'').includes(pk))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
     if(!App.state.donors.length){list.innerHTML=empty('👥','No donors yet.','<button class="btn primary" id="empty-add">Register First Donor</button>');list.querySelector('#empty-add').onclick=()=>donorForm(null,draw);return;}
     if(!rows.length){list.innerHTML=empty('🔎','No donors match your search.');return;}
-    list.innerHTML=`<div class="list">${rows.map(d=>{const ds=App.state.donations.filter(x=>x.donorId===d.id&&x.status==='active');const sum=ds.reduce((s,x)=>s+x.amount,0);return `<div class="item" data-id="${d.id}"><div class="grow"><div class="t">${esc(d.name)} <span class="badge gray">${esc(d.donorCode)}</span>${d.memberNo?` <span class="badge blue">${esc(d.memberNo)}</span>`:''}</div><div class="s">${esc(d.phone||'—')} · ${ds.length} gifts · ${money(sum,App.state.config.currency)}</div></div><div style="display:flex;gap:.3rem;flex:none"><button class="btn-action purple" data-card="${d.id}" aria-label="Print Card" title="Print Card">💳</button><button class="btn-action" data-edit="${d.id}" aria-label="Edit" title="Edit">✏️</button><button class="btn-action danger" data-del="${d.id}" aria-label="Delete" title="Delete">🗑</button></div></div>`;}).join('')}</div>`;
+    list.innerHTML=`<div class="list">${rows.map(d=>{const ds=App.state.donations.filter(x=>x.donorId===d.id&&x.status==='active');const sum=ds.reduce((s,x)=>s+x.amount,0);return `<div class="item" data-id="${d.id}"><div class="grow"><div class="t">${esc(d.name)} <span class="badge gray">${esc(d.donorCode)}</span>${d.memberNo?` <span class="badge blue">${esc(d.memberNo)}</span>`:''}</div><div class="s">${esc(d.phone||'—')}${d.idCardNumber?' · ID: '+esc(d.idCardNumber):''} · ${ds.length} gifts · ${money(sum,App.state.config.currency)}</div></div><div style="display:flex;gap:.3rem;flex:none"><button class="btn-action purple" data-card="${d.id}" aria-label="Print Card" title="Print Card">💳</button><button class="btn-action" data-edit="${d.id}" aria-label="Edit" title="Edit">✏️</button><button class="btn-action danger" data-del="${d.id}" aria-label="Delete" title="Delete">🗑</button></div></div>`;}).join('')}</div>`;
     list.querySelectorAll('.item').forEach(el=>el.onclick=e=>{if(e.target.closest('button'))return;App.navigate('#/donors/'+el.dataset.id);});
     list.querySelectorAll('[data-card]').forEach(b=>b.onclick=e=>{e.stopPropagation();const dd=donorById(b.dataset.card);if(dd)openCardModal(dd);});
     list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>donorForm(donorById(b.dataset.edit),draw));
@@ -1808,16 +1866,25 @@ async function screenDonorHistory(id){
   const d=donorById(id);if(!d){app.innerHTML=empty('👥','Donor not found.','<a class="btn" href="#/donors">Back To Donors</a>');return;}
   const mine=App.state.donations.filter(x=>x.donorId===id).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));const active=mine.filter(x=>x.status==='active');const sum=active.reduce((s,x)=>s+x.amount,0);
   app.innerHTML=`<a class="btn sm ghost" href="#/donors">← All Donors</a>
-  <div class="card" style="margin-top:.75rem"><div class="bd"><div class="row"><div class="grow"><h2 style="font-size:clamp(1.1rem,4vw,1.4rem)">${esc(d.name)}</h2><span class="badge green">${esc(d.donorCode)}</span>${d.memberNo?` <span class="badge blue">${esc(d.memberNo)}</span>`:''} <span class="small muted">since ${fmtDate(d.createdAt)}</span></div><button class="btn blue" id="print-card">💳 Card</button><button class="btn" id="edit">✏️ Edit</button><button class="btn danger" id="del">🗑 Delete</button></div><div class="hr"></div><div class="kv"><b>Phone</b><span>${esc(d.phone||'—')}</span><b>Email</b><span>${esc(d.email||'—')}</span><b>Address</b><span>${esc(d.address||'—')}</span><b>Notes</b><span>${esc(d.notes||'—')}</span></div></div></div>
+  <div class="card" style="margin-top:.75rem"><div class="bd"><div class="row"><div class="grow"><h2 style="font-size:clamp(1.1rem,4vw,1.4rem)">${esc(d.name)}</h2><span class="badge green">${esc(d.donorCode)}</span>${d.memberNo?` <span class="badge blue">${esc(d.memberNo)}</span>`:''} <span class="small muted">since ${fmtDate(d.createdAt)}</span></div><button class="btn blue" id="print-card">💳 Card</button><button class="btn" id="edit">✏️ Edit</button><button class="btn danger" id="del">🗑 Delete</button></div><div class="hr"></div><div class="kv"><b>Phone</b><span>${esc(d.phone||'—')}</span><b>Email</b><span>${esc(d.email||'—')}</span><b>ID Card</b><span>${esc(d.idCardNumber||'—')}</span><b>Address</b><span>${esc(d.address||'—')}</span><b>Notes</b><span>${esc(d.notes||'—')}</span></div></div></div>
   <div class="grid cols-3" style="margin:1rem 0"><div class="stat g"><div class="k">Total Donated</div><div class="v">${money(sum,App.state.config.currency)}</div></div><div class="stat b"><div class="k">Active Gifts</div><div class="v">${active.length}</div></div><div class="stat a"><div class="k">Last Gift</div><div class="v" style="font-size:1.05rem">${fmtDate(active[0]?.createdAt)}</div></div></div>
   <div class="card"><div class="hd">🧾 Donation History</div>${mine.length?`<div class="list">${mine.map(x=>`<div class="item" data-open="${x.id}"><div class="grow"><div class="t mono ${x.status==='void'?'strike':''}">${esc(x.receiptNo)}</div><div class="s">${fmtTime(x.createdAt)} · ${esc(x.purpose)} · ${esc(x.paymentMode)} ${x.status==='void'?'· VOID':''}</div></div><div class="amt ${x.status==='void'?'strike':''}">${money(x.amount,App.state.config.currency)}</div></div>`).join('')}</div>`:empty('🧾','No donations yet.','<a class="btn primary" href="#/donate">Record Donation</a>')}</div>`;
   app.querySelector('#print-card').onclick=()=>openCardModal(d);
   app.querySelector('#edit').onclick=()=>donorForm(d,()=>screenDonorHistory(id));
   app.querySelector('#del').onclick=()=>confirmModal('Delete Donor?',`Delete <b>${esc(d.name)}</b>?`,async()=>{await deleteDonor(id);App.navigate('#/donors');},'Delete',true);
-  app.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openDonationDrawer(el.dataset.open));
+  app.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{
+    const donationId=el.dataset.open;
+    const donation=App.state.donations.find(x=>x.id===donationId);
+    if(donation){openDonationDrawer(donationId);}
+    else{App.toast('Receipt not found','warning');}
+  });
 }
-function openDonationDrawer(id){
-  const d=App.state.donations.find(x=>x.id===id);if(!d)return;const donor=d.donorId?donorById(d.donorId):null;const cfg=App.state.config;const r=buildReceipt(d,cfg,donor,32,{logo:true,link:cfg.enableQR,footer:true});
+async function openDonationDrawer(id){
+  const d=App.state.donations.find(x=>x.id===id);
+  if(!d){App.toast('Receipt not found','warning');return;}
+  const donor=d.donorId?donorById(d.donorId):null;
+  const cfg=App.state.config;
+  const r=await buildReceipt(d,cfg,donor,32,{logo:true,link:cfg.enableQR,footer:true});
   drawer({title:'🧾 '+esc(d.receiptNo),body:`<div class="row" style="margin-bottom:.75rem"><span class="badge ${d.status==='active'?'green':'red'}">${d.status.toUpperCase()}</span><span class="badge ${d.paymentMode==='Cash'?'green':'blue'}">${esc(d.paymentMode)}</span>${d.tillSessionId?`<span class="badge gray">Till ${esc(d.tillSessionId)}</span>`:''}</div><div class="kv"><b>Amount</b><span style="font-weight:900;font-size:1.15rem">${money2(d.amount,cfg.currency)}</span><b>Donor</b><span>${esc(d.donorName)}${donor?' · '+esc(donor.donorCode):''}</span><b>Purpose</b><span>${esc(d.purpose)}</span><b>Date</b><span>${fmtDT(d.createdAt)}</span><b>Cashier</b><span>${esc(d.cashier)}</span><b>Notes</b><span>${esc(d.notes||'—')}</span>${d.voidReason?`<b>Void Reason</b><span>${esc(d.voidReason)}</span>`:''}</div><div class="hr"></div><div class="paper-stack"><div class="receipt-paper cols-32" style="--cols:32;--scale:.88">${r.html}<div class="receipt-tear"></div></div></div>`,
     footer:`<button class="btn primary" data-print>🖨 Preview / Print</button>${d.status==='active'?'<button class="btn danger" data-void>Void</button>':'<button class="btn blue" data-restore>Restore</button>'}<button class="btn ghost" data-del>🗑 Delete</button>`,
     onMount(el,close){
@@ -1842,7 +1909,7 @@ function filteredDonations(){
 function csvFor(rows){const head=['receiptNo','date','donorName','purpose','paymentMode','amount','currency','status','voidReason','cashier','tillSessionId'];const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;return head.join(',')+'\n'+rows.map(d=>[d.receiptNo,d.createdAt,d.donorName,d.purpose,d.paymentMode,(d.amount/100).toFixed(2),App.state.config.currency,d.status,d.voidReason,d.cashier,d.tillSessionId].map(q).join(',')).join('\n');}
 function csvForExpenses(rows){const head=['expenseNo','date','category','description','paymentMode','amount','currency','notes','createdBy','status','voidReason'];const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;return head.join(',')+'\n'+rows.map(e=>[e.expenseNo,e.date||e.createdAt,e.category,e.description,e.paymentMode,(e.amount/100).toFixed(2),App.state.config.currency,e.notes,e.createdBy,e.status,e.voidReason].map(q).join(',')).join('\n');}
 async function screenDonations(){
-  const f=donationFilters();const purposes=[...new Set(App.state.donations.map(d=>d.purpose).filter(Boolean))].sort();const views=App.state.config.savedViews||[];
+  const f=donationFilters();const purposes=getPurposes();const views=App.state.config.savedViews||[];
   const sortVal=f.sort+'-'+f.dir;
   app.innerHTML=head('Donations','Search, filter, sort, bulk-void, export',`<a class="btn primary" href="#/donate">➕ New</a><button class="btn" id="print-report">🖨 Report</button><button class="btn" id="csv">⬇ CSV</button>`)+`
   <div class="chips" style="margin-bottom:.75rem"><span class="small muted" style="align-self:center">Saved views:</span>${views.map((v,i)=>`<span class="chip" data-view="${i}">${esc(v.name)} <button data-delview="${i}" aria-label="Delete view">✕</button></span>`).join('')}<button class="chip" id="save-view">＋ Save Current View</button></div>
@@ -2002,8 +2069,8 @@ async function screenReports(){
     <div class="card">
       <div class="hd">💰 Till / Z-Reports</div>
       <div class="bd">
-        <p class="small muted" style="margin:0 0 .75rem">${closedTills.length} closed till session${closedTills.length===1?'':'s'} available. Tap any to view its Z-report.</p>
-        ${closedTills.length?`<div class="list" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;max-height:240px;overflow-y:auto">${closedTills.slice(0,20).map(s=>`<div class="item" data-z="${s.id}"><div class="grow"><div class="t">${fmtDate(s.openedAt)} · ${esc(s.openedBy)}</div><div class="s">Closed ${fmtTime(s.closedAt)} · variance ${money(s.variance||0,cfg.currency)}</div></div><span class="badge ${s.variance===0?'green':'amber'}">${s.variance===0?'Balanced':'Variance'}</span></div>`).join('')}</div>`:'<div class="empty" style="padding:1rem"><p>No closed sessions yet.</p></div>'}
+        <p class="small muted" style="margin:0 0 .75rem">${closedTills.length} closed till session${closedTills.length===1?'':'s'} available. Tap any to view its Z-report or print A4.</p>
+        ${closedTills.length?`<div class="list" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;max-height:240px;overflow-y:auto">${closedTills.slice(0,20).map(s=>`<div class="item" data-z="${s.id}"><div class="grow"><div class="t">${fmtDate(s.openedAt)} · ${esc(s.openedBy)}</div><div class="s">Closed ${fmtTime(s.closedAt)} · variance ${money(s.variance||0,cfg.currency)}</div></div><div style="display:flex;gap:.3rem"><button class="btn sm primary" data-z-print="${s.id}" title="Print A4">🖨</button><span class="badge ${s.variance===0?'green':'amber'}">${s.variance===0?'Balanced':'Variance'}</span></div></div>`).join('')}</div>`:'<div class="empty" style="padding:1rem"><p>No closed sessions yet.</p></div>'}
       </div>
     </div>
   </div>
@@ -2118,9 +2185,9 @@ async function screenReports(){
       const total=ds.reduce((s,x)=>s+x.amount,0);
       return{...d,total,count:ds.length,last:ds.length?ds.sort((a,b)=>b.createdAt.localeCompare(a.createdAt))[0].createdAt:''};
     });
-    const head=['donorCode','memberNo','name','phone','email','address','totalDonated','giftCount','lastDonation'];
+    const head=['donorCode','memberNo','name','phone','email','idCardNumber','address','totalDonated','giftCount','lastDonation'];
     const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-    const csv=head.join(',')+'\n'+rows.map(d=>[d.donorCode,d.memberNo,d.name,d.phone,d.email,d.address,(d.total/100).toFixed(2),d.count,d.last].map(q).join(',')).join('\n');
+    const csv=head.join(',')+'\n'+rows.map(d=>[d.donorCode,d.memberNo,d.name,d.phone,d.email,d.idCardNumber||'',d.address,(d.total/100).toFixed(2),d.count,d.last].map(q).join(',')).join('\n');
     download(csv,`donors-summary-${stampFile()}.csv`,'text/csv');
     App.toast('Donors CSV exported','success');
   };
@@ -2193,7 +2260,14 @@ async function screenReports(){
   $('#r-restore').onclick=()=>document.getElementById('restore-file').click();
   $('#r-all-csv').onclick=()=>{download(csvFor(active),`donations-all-${stampFile()}.csv`,'text/csv');App.toast('CSV exported','success');};
 
-  app.querySelectorAll('[data-z]').forEach(el=>el.onclick=()=>openZReport(el.dataset.z));
+  app.querySelectorAll('[data-z]').forEach(el=>el.onclick=e=>{
+    if(e.target.closest('[data-z-print]'))return;
+    openZReport(el.dataset.z);
+  });
+  app.querySelectorAll('[data-z-print]').forEach(btn=>btn.onclick=e=>{
+    e.stopPropagation();
+    printZReportA4(btn.dataset.zPrint);
+  });
 
   const hash=location.hash;
   const qIdx=hash.indexOf('?');
@@ -2238,8 +2312,76 @@ function openZReport(id){
   drawer({title:'📚 Z-Report · '+fmtDate(s.openedAt),body:`<div class="row" style="margin-bottom:.75rem"><span class="badge ${s.variance===0?'green':'amber'}">${s.variance===0?'Balanced':'Variance '+money(s.variance,cfg.currency)}</span><span class="badge gray">${esc(s.id)}</span></div><div class="kv"><b>Opened</b><span>${fmtDT(s.openedAt)} · ${esc(s.openedBy)}</span><b>Closed</b><span>${fmtDT(s.closedAt)} · ${esc(s.closedBy||'')}</span><b>Opening</b><span>${money2(s.openingCash,cfg.currency)}</span><b>Cash Sales</b><span>${money2(st.cash,cfg.currency)}</span><b>Cheques</b><span>${money2(st.cheque,cfg.currency)}</span><b>Cash In / Out</b><span>${money2(s.cashIn,cfg.currency)} / ${money2(s.cashOut,cfg.currency)}</span><b>Expected</b><span>${money2(s.expectedClosingCash,cfg.currency)}</span><b>Counted</b><span>${money2(s.actualClosingCash,cfg.currency)}</span><b>Variance</b><span style="font-weight:900">${money2(s.variance,cfg.currency)}</span></div><div class="hr"></div><div class="paper-stack"><div class="receipt-paper cols-${cols}" style="--cols:${cols};--scale:.86">${r.html}<div class="receipt-tear"></div></div></div>`,footer:`<button class="btn primary" data-p>🖨 Print Z-Report</button>`,onMount(el){el.querySelector('[data-p]').onclick=()=>printSession(s,{paper:cfg.paperSize,copies:1,scale:1,density:'normal',cut:false});}});
 }
 
+/* ================= Purpose Management ================= */
+function openPurposeManager(){
+  const cfg=App.state.config;
+  const purposes=getPurposes();
+  const body=`
+    <div class="alert info" style="margin-bottom:.75rem">
+      <b>Tip:</b> Add custom purposes to match your organization's needs. The "Other" option is always available for free-text entry.
+    </div>
+    <div id="purpose-list" style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.3rem">
+      ${purposes.map((p,i)=>`<span class="purpose-chip ${DEFAULT_PURPOSES.includes(p)?'default':''}">${esc(p)} ${DEFAULT_PURPOSES.includes(p)?'<small style="font-size:.7rem;opacity:.6">(default)</small>':`<button data-remove="${i}" aria-label="Remove ${esc(p)}">✕</button>`}</span>`).join('')}
+    </div>
+    <div class="field"><label>Add New Purpose</label>
+      <div style="display:flex;gap:.4rem">
+        <input id="new-purpose" maxlength="40" placeholder="e.g. Education, Medical, Ramadan…">
+        <button class="btn primary" id="add-purpose" style="flex:none">➕ Add</button>
+      </div>
+      <div class="small muted" style="margin-top:.3rem">Max 40 characters. Duplicates are not allowed.</div>
+    </div>
+  `;
+  modal({title:'⚙️ Manage Donation Purposes',body,footer:`<button class="btn ghost" data-close>Close</button><button class="btn primary" data-save>Save Changes</button>`,onMount(el,close){
+    let currentPurposes=[...purposes];
+    
+    const refreshList=()=>{
+      const list=el.querySelector('#purpose-list');
+      list.innerHTML=currentPurposes.map((p,i)=>`<span class="purpose-chip ${DEFAULT_PURPOSES.includes(p)?'default':''}">${esc(p)} ${DEFAULT_PURPOSES.includes(p)?'<small style="font-size:.7rem;opacity:.6">(default)</small>':`<button data-remove="${i}" aria-label="Remove ${esc(p)}">✕</button>`}</span>`).join('');
+      list.querySelectorAll('[data-remove]').forEach(btn=>{
+        btn.onclick=()=>{
+          const idx=Number(btn.dataset.remove);
+          currentPurposes.splice(idx,1);
+          refreshList();
+        };
+      });
+    };
+    
+    el.querySelector('#add-purpose').onclick=()=>{
+      const input=el.querySelector('#new-purpose');
+      const value=input.value.trim();
+      if(!value){App.toast('Enter a purpose name','warning');return;}
+      if(value.length>40){App.toast('Purpose name too long (max 40 chars)','warning');return;}
+      if(currentPurposes.some(p=>p.toLowerCase()===value.toLowerCase())){
+        App.toast('This purpose already exists','warning');return;
+      }
+      currentPurposes.push(value);
+      input.value='';
+      refreshList();
+      App.toast(`Added "${value}"`,'success');
+    };
+    
+    el.querySelector('#new-purpose').addEventListener('keydown',e=>{
+      if(e.key==='Enter'){e.preventDefault();el.querySelector('#add-purpose').click();}
+    });
+    
+    el.querySelector('[data-close]').onclick=close;
+    el.querySelector('[data-save]').onclick=async()=>{
+      if(currentPurposes.length===0){
+        App.toast('At least one purpose is required','warning');
+        return;
+      }
+      cfg.purposes=currentPurposes;
+      await persistConfig();
+      App.state.config=cfg;
+      App.toast('Purposes saved','success');
+      close();
+    };
+  }});
+}
+
 async function screenSettings(){
   const cfg=App.state.config;const cur=['PKR','USD','EUR','GBP','AED','SAR','INR','BDT','CAD','AUD'];const currencies=cur.includes(cfg.currency)?cur:[cfg.currency,...cur];
+  const purposes=getPurposes();
   app.innerHTML=head('Settings','Organisation, receipts, data tools')+`
   <div class="grid cols-2">
     <div class="card"><div class="hd">🏢 Organisation</div><div class="bd">
@@ -2259,6 +2401,15 @@ async function screenSettings(){
       <button class="btn primary block" id="save">Save Settings</button>
     </div></div>
   </div>
+  
+  <div class="card" style="margin-top:1rem"><div class="hd">🎯 Donation Purposes</div><div class="bd">
+    <p class="small muted" style="margin:0 0 .75rem">Customize the list of donation purposes shown in Quick Donate and filters. ${purposes.length} purpose${purposes.length===1?'':'s'} configured.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem">
+      ${purposes.map(p=>`<span class="purpose-chip ${DEFAULT_PURPOSES.includes(p)?'default':''}">${esc(p)}</span>`).join('')}
+    </div>
+    <button class="btn primary" id="manage-purposes">⚙️ Manage Purposes</button>
+  </div></div>
+  
   <div class="card" style="margin-top:1rem"><div class="hd">🔐 Cashier PIN &amp; Auto-Lock</div><div class="bd">
     <div class="pin-settings">
       <div class="pin-status ${cfg.cashierPinHash?'on':'off'}">
@@ -2318,6 +2469,7 @@ async function screenSettings(){
   $('#logo-pick').onclick=()=>document.getElementById('logo-file').click();
   $('#logo-remove').onclick=async()=>{cfg.logoDataUrl='';await persistConfig();screenSettings();};
   $('#save').onclick=async()=>{const org=$('#s-org').value.trim();if(!org)return App.toast('Organisation name required','warning');const prefix=$('#s-prefix').value.trim().toUpperCase();if(!/^[A-Z0-9-]{1,10}$/.test(prefix))return App.toast('Prefix: 1–10 letters, digits or dashes','warning');const expPrefix=($('#s-expprefix').value.trim()||'EXP').toUpperCase();if(!/^[A-Z0-9-]{1,10}$/.test(expPrefix))return App.toast('Expense prefix: 1–10 letters, digits or dashes','warning');Object.assign(cfg,{orgName:org,regNo:$('#s-reg').value.trim(),phone:$('#s-phone').value.trim(),address:$('#s-address').value.trim(),currency:$('#s-cur').value,cashierName:$('#s-cashier').value.trim()||'Volunteer',paperSize:paper,receiptPrefix:prefix,expensePrefix:expPrefix,footerText:$('#s-footer').value.trim(),enableQR:$('#s-qr').checked,qrBaseUrl:$('#s-qrbase').value.trim()});await persistConfig();applyPaperSize(paper);App.syncBadges();App.toast('Settings saved','success');screenSettings();};
+  $('#manage-purposes').onclick=()=>openPurposeManager();
   $('#pin-save').onclick=async()=>{
     const pin=$('#s-pin').value.trim();
     const pin2=$('#s-pin2').value.trim();
@@ -2370,10 +2522,18 @@ async function screenSettings(){
       screenSettings();
     },'Load Demo Data',true);
   };
-  $('#wipe').onclick=()=>modal({title:'🗑 Wipe All Data?',body:`<div class="alert danger"><b>This will permanently delete everything</b> from this device — config, donors, donations, expenses, till sessions, PIN, and settings. This cannot be undone.</div><div class="field"><label>Type <code>WIPE</code> to confirm</label><input id="wipe-input" autocomplete="off"></div><p class="small muted">Tip: export a backup first if you want to keep your data.</p>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-w disabled>🗑 Wipe Everything</button>`,onMount(el,close){const inp=el.querySelector('#wipe-input'),btn=el.querySelector('[data-w]');inp.oninput=()=>btn.disabled=inp.value.trim()!=='WIPE';el.querySelector('[data-c]').onclick=close;btn.onclick=async()=>{for(const k of['config','donors','donations','tillSessions','expenses'])await localforage.removeItem(k);cache.clear();close();App.toast('All data wiped. App is now empty.','warning');location.reload();};}});
+  $('#wipe').onclick=()=>modal({title:'🗑 Wipe All Data?',body:`<div class="alert danger"><b>This will permanently delete everything</b> from this device — config, donors, donations, expenses, till sessions, PIN, and settings. This cannot be undone.</div><div class="field"><label>Type <code>WIPE</code> to confirm</label><input id="wipe-input" autocomplete="off"></div><p class="small muted">Tip: export a backup first if you want to keep your data.</p>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-w disabled>🗑 Wipe Everything</button>`,onMount(el,close){const inp=el.querySelector('#wipe-input'),btn=el.querySelector('[data-w]');inp.oninput=()=>btn.disabled=inp.value.trim()!=='WIPE';el.querySelector('[data-c]').onclick=close;btn.onclick=async()=>{
+    for(const k of['donors','donations','tillSessions','expenses'])await localforage.removeItem(k);
+    const emptyConfig={orgName:'',address:'',phone:'',regNo:'',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',expensePrefix:'EXP',footerText:'',enableQR:false,qrBaseUrl:'',cashierName:'Volunteer',nextDonorSeq:1,nextReceiptSeq:1,nextMemberSeq:1,nextExpenseSeq:1,purposes:[...DEFAULT_PURPOSES],quickAmounts:[100,500,1000],savedViews:[],cardTheme:'forest',cashierPinHash:null,idleTimeoutMinutes:0,wiped:true};
+    await localforage.setItem('config',emptyConfig);
+    cache.clear();
+    close();
+    App.toast('All data wiped. App is now empty.','warning');
+    location.reload();
+  };}});
 }
 document.getElementById('logo-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!file.type.startsWith('image/'))return App.toast('Choose an image file','warning');if(file.size>300*1024)return App.toast('Logo too large (max 300 KB)','warning');const reader=new FileReader();reader.onload=async()=>{App.state.config.logoDataUrl=String(reader.result);await persistConfig();App.toast('Logo updated','success');screenSettings();};reader.readAsDataURL(file);});
-document.getElementById('restore-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let obj;try{obj=JSON.parse(await file.text());}catch(_){return App.toast('Invalid JSON file','danger');}const data=obj?.data??obj;if(!data||typeof data!=='object'||!data.config||!Array.isArray(data.donors)||!Array.isArray(data.donations)||!Array.isArray(data.tillSessions))return App.toast('Not a valid DonationPOS backup','danger');if(data.donors.some(d=>!d.id||!d.name)||data.donations.some(d=>!d.id||!Number.isFinite(Number(d.amount))))return App.toast('Backup contains invalid records','danger');modal({title:'Restore Backup?',body:`<p>Backup contains <b>${data.donors.length}</b> donors, <b>${data.donations.length}</b> donations, <b>${data.expenses?.length||0}</b> expenses, <b>${data.tillSessions.length}</b> till sessions.</p><div class="alert danger">This overwrites all current data on this device.</div>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-r>Overwrite &amp; Restore</button>`,onMount(el,close){el.querySelector('[data-c]').onclick=close;el.querySelector('[data-r]').onclick=async()=>{data.config.nextDonorSeq=Math.max(1,parseInt(data.config.nextDonorSeq,10)||1);data.config.nextReceiptSeq=Math.max(1,parseInt(data.config.nextReceiptSeq,10)||1);data.config.nextMemberSeq=Math.max(1,parseInt(data.config.nextMemberSeq,10)||1);data.config.nextExpenseSeq=Math.max(1,parseInt(data.config.nextExpenseSeq,10)||1);data.donations=data.donations.map(d=>({...d,amount:Math.round(Number(d.amount))}));if(data.expenses)data.expenses=data.expenses.map(e=>({...e,amount:Math.round(Number(e.amount))}));else data.expenses=[];for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,data[k]);Object.assign(App.state,{config:data.config,donors:data.donors,donations:data.donations,tillSessions:data.tillSessions,expenses:data.expenses});applyPaperSize(data.config.paperSize);close();App.syncBadges();App.toast('Backup restored','success');App.refresh();};}});});
+document.getElementById('restore-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let obj;try{obj=JSON.parse(await file.text());}catch(_){return App.toast('Invalid JSON file','danger');}const data=obj?.data??obj;if(!data||typeof data!=='object'||!data.config||!Array.isArray(data.donors)||!Array.isArray(data.donations)||!Array.isArray(data.tillSessions))return App.toast('Not a valid DonationPOS backup','danger');if(data.donors.some(d=>!d.id||!d.name)||data.donations.some(d=>!d.id||!Number.isFinite(Number(d.amount))))return App.toast('Backup contains invalid records','danger');modal({title:'Restore Backup?',body:`<p>Backup contains <b>${data.donors.length}</b> donors, <b>${data.donations.length}</b> donations, <b>${data.expenses?.length||0}</b> expenses, <b>${data.tillSessions.length}</b> till sessions.</p><div class="alert danger">This overwrites all current data on this device.</div>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-r>Overwrite &amp; Restore</button>`,onMount(el,close){el.querySelector('[data-c]').onclick=close;el.querySelector('[data-r]').onclick=async()=>{data.config.nextDonorSeq=Math.max(1,parseInt(data.config.nextDonorSeq,10)||1);data.config.nextReceiptSeq=Math.max(1,parseInt(data.config.nextReceiptSeq,10)||1);data.config.nextMemberSeq=Math.max(1,parseInt(data.config.nextMemberSeq,10)||1);data.config.nextExpenseSeq=Math.max(1,parseInt(data.config.nextExpenseSeq,10)||1);if(!data.config.purposes||!data.config.purposes.length)data.config.purposes=[...DEFAULT_PURPOSES];data.donations=data.donations.map(d=>({...d,amount:Math.round(Number(d.amount))}));if(data.expenses)data.expenses=data.expenses.map(e=>({...e,amount:Math.round(Number(e.amount))}));else data.expenses=[];for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,data[k]);Object.assign(App.state,{config:data.config,donors:data.donors,donations:data.donations,tillSessions:data.tillSessions,expenses:data.expenses});applyPaperSize(data.config.paperSize);close();App.syncBadges();App.toast('Backup restored','success');App.refresh();};}});});
 
 /* ================= mobile menu ================= */
 const menuEl=document.getElementById('mobile-menu');
