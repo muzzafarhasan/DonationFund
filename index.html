@@ -2588,7 +2588,7 @@ async function screenSettings(){
       </div>
     </details>
     <div class="hr"></div>
-    <div class="install-note"><span class="ico">📲</span><div><b>Install as PWA:</b> use the header <b>Install App</b> button or browser menu → Install App / Add to Home Screen. This HTML file works offline when opened directly. Browser install requires the same folder to be served from HTTPS or localhost.</div></div>
+    <div class="install-note"><span class="ico">📲</span><div><b>Install as App:</b> use the header <b>Install App</b> button or browser menu → Install App / Add to Home Screen. This file works offline when opened directly. Browser install requires the same folder to be served from HTTPS or localhost.</div></div>
   </div></div>`;
   const $=s=>app.querySelector(s);let paper=cfg.paperSize;
   $('#s-paper').onclick=e=>{const b=e.target.closest('button');if(!b)return;paper=b.dataset.v;app.querySelectorAll('#s-paper button').forEach(x=>x.classList.toggle('on',x===b));};
@@ -2748,7 +2748,7 @@ async function repairSW(){
   swRegPromise=registerSW();await swRegPromise;location.reload();
 }
 async function openInstallDoctor(){
-  modal({title:'📲 Install Donation POS',wide:true,body:`<div id="install-checks" class="grid" style="gap:.5rem"><div class="empty" style="padding:1rem">Checking install requirements…</div></div><div id="install-actions" class="row" style="margin-top:1rem"></div><div class="hr"></div><div class="install-note"><span class="ico">ℹ️</span><div>This is a pure HTML/JS/CSS offline page. For browser installation, the same folder must be served from HTTPS or localhost.</div></div>`,footer:`<button class="btn ghost" data-close>Close</button><button class="btn" data-repair>Repair Offline Cache</button><button class="btn primary" data-reload>Reload &amp; Retry</button>`,onMount(el,close){
+  modal({title:'📲 Install Donation POS',wide:true,body:`<div id="install-checks" class="grid" style="gap:.5rem"><div class="empty" style="padding:1rem">Checking install requirements…</div></div><div id="install-actions" class="row" style="margin-top:1rem"></div><div class="hr"></div><div class="install-note"><span class="ico">ℹ️</span><div>This is a pure offline page. For browser installation, the same folder must be served from HTTPS or localhost.</div></div>`,footer:`<button class="btn ghost" data-close>Close</button><button class="btn" data-repair>Repair Offline Cache</button><button class="btn primary" data-reload>Reload &amp; Retry</button>`,onMount(el,close){
     el.querySelector('[data-close]').onclick=close;el.querySelector('[data-reload]').onclick=()=>location.reload();el.querySelector('[data-repair]').onclick=repairSW;
     (async()=>{
       const sw=await swRegPromise;let manifest={ok:false,error:'Not loaded'};
