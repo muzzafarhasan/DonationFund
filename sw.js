@@ -1,4 +1,4 @@
-const CACHE = 'donation-pos-offline-v18';
+const CACHE = 'donation-pos-offline-v19';
 const SHELL = [
   './',
   './index.html',
@@ -64,7 +64,7 @@ self.addEventListener('fetch', event => {
     } catch (err) {
       if (req.destination === 'image') {
         const cache = await caches.open(CACHE);
-        const icon = await cache.match('./icons/icon.svg');
+        const icon = await cache.match('./icon.svg');
         if (icon) return icon;
       }
       throw err;
