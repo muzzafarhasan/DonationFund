@@ -304,15 +304,26 @@ body.offline .offline-banner{display:block}
 .btn-action.danger:hover{background:#fee2e2;border-color:var(--red);color:var(--red)}
 .btn-action.blue:hover{background:#dbeafe;border-color:var(--blue);color:var(--blue)}
 .btn-action.purple:hover{background:#f3e8ff;border-color:#9333ea;color:#6b21a8}
-.expense-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem;margin-bottom:.6rem;display:flex;gap:.75rem;align-items:flex-start;transition:.15s}
+.expense-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:.85rem;
+  margin-bottom:.6rem;
+  display:flex;
+  gap:.75rem;
+  align-items:flex-start;
+  transition:.15s;
+}
 .expense-card:hover{border-color:var(--amber);box-shadow:0 4px 12px rgba(245,158,11,.12)}
 .expense-icon{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}
 .expense-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
-.expense-title{font-weight:700;font-size:.95rem;margin:0;overflow-wrap:break-word;hyphens:auto;line-height:1.3}
-.expense-meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.expense-header{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.expense-title{font-weight:700;font-size:.95rem;margin:0;flex:1;min-width:0;overflow-wrap:break-word;hyphens:auto;line-height:1.3}
 .expense-amount{font-weight:900;font-size:1.05rem;color:var(--red);white-space:nowrap;flex:none}
-.expense-actions{display:flex;gap:.3rem;flex:none;align-self:flex-start}
+.expense-meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .expense-notes{font-size:.78rem;color:var(--muted);margin-top:.15rem;overflow-wrap:break-word}
+.expense-actions{display:flex;gap:.3rem;flex:none;align-self:flex-start}
 .lock-screen{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:1rem;background:radial-gradient(1200px 600px at 85% -10%,rgba(132,204,22,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(245,158,11,.14),transparent 55%),linear-gradient(160deg,#0a3327 0%,#07271d 55%,#061e17 100%);animation:fade .25s ease}
 .lock-screen::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:screen;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
 .lock-card{width:min(380px,100%);background:var(--card);border-radius:20px;padding:2rem 1.5rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);animation:pop .3s ease}
@@ -534,45 +545,130 @@ body.offline .offline-banner{display:block}
   .dc-member small{font-size:.5rem}
   .scanner-frame{width:180px;height:180px}
   .scanner-frame::before,.scanner-frame::after,.scanner-frame span::before,.scanner-frame span::after{width:24px;height:24px}
-  .btn-action{width:32px;height:32px;font-size:.9rem}
-  .expense-card{padding:.7rem;gap:.5rem;flex-wrap:nowrap}
-  .expense-icon{width:36px;height:36px;font-size:1.1rem;flex-shrink:0}
-  .expense-body{min-width:0;flex:1}
-  .expense-title{font-size:.88rem;overflow-wrap:break-word;hyphens:auto}
-  .expense-amount{font-size:.95rem}
-  .expense-meta{font-size:.72rem;gap:.3rem}
-  .expense-actions{flex-shrink:0}
-}
-  @media (max-width:400px){
-  .expense-card{padding:.6rem;gap:.4rem}
-  .expense-icon{width:32px;height:32px;font-size:1rem;border-radius:8px}
-  .expense-title{font-size:.82rem}
-  .expense-amount{font-size:.88rem}
-  .expense-meta{font-size:.68rem;gap:.25rem}
-  .expense-notes{font-size:.72rem}
-  .expense-actions{gap:.2rem}
-  .btn-action{width:30px;height:30px;font-size:.85rem}
-  .badge{font-size:.65rem;padding:.2rem .4rem}
-  .receipt-paper.cols-48{font-size:calc(9.4px*var(--scale,1))}
-  .brand #org-title{max-width:36vw}
-  .pad button{height:52px;font-size:1.15rem}
-}
-
-@media (max-width:360px){
-  .expense-card{padding:.5rem;gap:.35rem}
-  .expense-icon{width:28px;height:28px;font-size:.9rem}
-  .expense-title{font-size:.78rem}
-  .expense-amount{font-size:.82rem}
-  .expense-meta{font-size:.65rem}
-  .expense-notes{font-size:.68rem}
-  .btn-action{width:28px;height:28px;font-size:.8rem}
-  .badge{font-size:.6rem;padding:.15rem .35rem}
+  .expense-card{
+    padding:.7rem;
+    gap:.5rem;
+    flex-wrap:wrap;  /* Allow wrapping */
+  }
+  .expense-icon{
+    width:36px;
+    height:36px;
+    font-size:1.1rem;
+    flex-shrink:0;
+  }
+  .expense-body{
+    flex:1 1 calc(100% - 50px);  /* Take remaining width */
+    min-width:0;
+  }
+  .expense-header{
+    flex-wrap:wrap;
+    gap:.3rem;
+  }
+  .expense-title{
+    font-size:.88rem;
+    flex:1 1 auto;
+  }
+  .expense-amount{
+    font-size:.95rem;
+    flex-shrink:0;
+  }
+  .expense-meta{
+    font-size:.72rem;
+    gap:.3rem;
+  }
+  .expense-notes{
+    font-size:.72rem;
+  }
   .expense-actions{
     width:100%;
     justify-content:flex-end;
     margin-top:.3rem;
     padding-top:.3rem;
     border-top:1px solid var(--line);
+  }
+  .btn-action{
+    width:34px;
+    height:34px;
+    font-size:.9rem;
+  }
+}
+  @media (max-width:400px){
+  .expense-card{
+    padding:.6rem;
+    gap:.4rem;
+  }
+  .expense-icon{
+    width:32px;
+    height:32px;
+    font-size:1rem;
+    border-radius:8px;
+  }
+  .expense-body{
+    flex:1 1 calc(100% - 40px);
+  }
+  .expense-title{
+    font-size:.82rem;
+  }
+  .expense-amount{
+    font-size:.88rem;
+  }
+  .expense-meta{
+    font-size:.68rem;
+    gap:.25rem;
+  }
+  .expense-notes{
+    font-size:.72rem;
+  }
+  .expense-actions{
+    gap:.2rem;
+  }
+  .btn-action{
+    width:30px;
+    height:30px;
+    font-size:.85rem;
+  }
+  .badge{
+    font-size:.65rem;
+    padding:.2rem .4rem;
+  }
+  .receipt-paper.cols-48{font-size:calc(9.4px*var(--scale,1))}
+  .brand #org-title{max-width:36vw}
+  .pad button{height:52px;font-size:1.15rem}
+}
+
+@media (max-width:360px){
+  .expense-card{
+    padding:.5rem;
+    gap:.35rem;
+  }
+  .expense-icon{
+    width:28px;
+    height:28px;
+    font-size:.9rem;
+  }
+  .expense-body{
+    flex:1 1 calc(100% - 35px);
+  }
+  .expense-title{
+    font-size:.78rem;
+  }
+  .expense-amount{
+    font-size:.82rem;
+  }
+  .expense-meta{
+    font-size:.65rem;
+  }
+  .expense-notes{
+    font-size:.68rem;
+  }
+  .btn-action{
+    width:28px;
+    height:28px;
+    font-size:.8rem;
+  }
+  .badge{
+    font-size:.6rem;
+    padding:.15rem .35rem;
   }
 }
 @media (hover:none) and (pointer:coarse){
@@ -1278,8 +1374,8 @@ async function screenExpenses(){
   return `<div class="expense-card" data-id="${e.id}" style="${isVoid?'opacity:.55':''}">
     <div class="expense-icon">${icon}</div>
     <div class="expense-body">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">
-        <div class="expense-title ${isVoid?'strike':''}" style="flex:1;min-width:0">${esc(e.description)}</div>
+      <div class="expense-header">
+        <div class="expense-title ${isVoid?'strike':''}">${esc(e.description)}</div>
         <div class="expense-amount ${isVoid?'strike':''}">${money(e.amount,cfg.currency)}</div>
       </div>
       <div class="expense-meta">
