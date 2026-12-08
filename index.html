@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Donation POS">
-<meta name="description" content="Offline Donation POS with Till Register, Thermal Receipts, Donor Cards, Expenses and QR scanning.">
+<meta name="description" content="Offline Donation POS with Till Register, Thermal Receipts, Donor Cards, Expenses, Campaigns and QR Scanning.">
 <title>Donation POS</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -304,17 +304,7 @@ body.offline .offline-banner{display:block}
 .btn-action.danger:hover{background:#fee2e2;border-color:var(--red);color:var(--red)}
 .btn-action.blue:hover{background:#dbeafe;border-color:var(--blue);color:var(--blue)}
 .btn-action.purple:hover{background:#f3e8ff;border-color:#9333ea;color:#6b21a8}
-.expense-card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:.85rem;
-  margin-bottom:.6rem;
-  display:flex;
-  gap:.75rem;
-  align-items:flex-start;
-  transition:.15s;
-}
+.expense-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem;margin-bottom:.6rem;display:flex;gap:.75rem;align-items:flex-start;transition:.15s}
 .expense-card:hover{border-color:var(--amber);box-shadow:0 4px 12px rgba(245,158,11,.12)}
 .expense-icon{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}
 .expense-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
@@ -324,6 +314,39 @@ body.offline .offline-banner{display:block}
 .expense-meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .expense-notes{font-size:.78rem;color:var(--muted);margin-top:.15rem;overflow-wrap:break-word}
 .expense-actions{display:flex;gap:.3rem;flex:none;align-self:flex-start}
+.campaign-overview{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.campaign-overview .hd{font-weight:800;font-size:.95rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.campaign-overview .hd .sub{font-weight:400;color:var(--muted);font-size:.78rem;margin-left:auto}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+.overview-item{background:var(--paper);border-radius:10px;padding:.65rem .75rem;border:1px solid var(--line)}
+.overview-item .oi-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.overview-item .oi-name{font-weight:700;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.overview-item .oi-pct{font-weight:900;font-size:.85rem;color:var(--green2)}
+.overview-item .oi-pct.over{color:var(--amber)}
+.overview-item .oi-bar{height:40px;display:flex;align-items:flex-end;gap:2px}
+.overview-item .oi-bar .ob{flex:1;background:linear-gradient(180deg,var(--green3),var(--acid));border-radius:2px 2px 0 0;min-height:2px;transition:height .3s}
+.overview-item .oi-bar .ob.empty{background:var(--paper2)}
+.overview-item .oi-foot{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:.35rem}
+.overview-item .oi-foot b{color:var(--ink);font-weight:700}
+.campaign-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem;transition:.15s}
+.campaign-card:hover{border-color:var(--green3);box-shadow:0 6px 18px rgba(14,107,69,.1)}
+.campaign-card.inactive{opacity:.6;background:#fafafa}
+.campaign-card.overdue{border-color:var(--red);background:#fff5f5}
+.campaign-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.5rem}
+.campaign-name{font-weight:800;font-size:1.05rem;flex:1;min-width:0;overflow-wrap:break-word}
+.campaign-name small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;margin-top:.15rem}
+.campaign-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:999px;font-size:.7rem;font-weight:700}
+.campaign-badge.active{background:#dcfce7;color:#14532d;border:1px solid #86efac}
+.campaign-badge.inactive{background:#f3f4f6;color:#374151;border:1px solid #d1d5db}
+.campaign-badge.overdue{background:#fee2e2;color:#7f1d1d;border:1px solid #fca5a5}
+.campaign-progress{margin:.5rem 0 .25rem}
+.progress-bar{height:14px;background:var(--paper2);border-radius:999px;overflow:hidden;position:relative}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green3),var(--acid));border-radius:999px;transition:width .4s ease;position:relative}
+.progress-fill.over{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+.progress-text{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.progress-text b{color:var(--ink);font-weight:800}
+.campaign-actions{display:flex;gap:.3rem;margin-top:.75rem;flex-wrap:wrap}
+.campaign-empty{padding:2rem 1rem;text-align:center;color:var(--muted)}
 .lock-screen{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:1rem;background:radial-gradient(1200px 600px at 85% -10%,rgba(132,204,22,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(245,158,11,.14),transparent 55%),linear-gradient(160deg,#0a3327 0%,#07271d 55%,#061e17 100%);animation:fade .25s ease}
 .lock-screen::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;mix-blend-mode:screen;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
 .lock-card{width:min(380px,100%);background:var(--card);border-radius:20px;padding:2rem 1.5rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);animation:pop .3s ease}
@@ -545,131 +568,45 @@ body.offline .offline-banner{display:block}
   .dc-member small{font-size:.5rem}
   .scanner-frame{width:180px;height:180px}
   .scanner-frame::before,.scanner-frame::after,.scanner-frame span::before,.scanner-frame span::after{width:24px;height:24px}
-  .expense-card{
-    padding:.7rem;
-    gap:.5rem;
-    flex-wrap:wrap;  /* Allow wrapping */
-  }
-  .expense-icon{
-    width:36px;
-    height:36px;
-    font-size:1.1rem;
-    flex-shrink:0;
-  }
-  .expense-body{
-    flex:1 1 calc(100% - 50px);  /* Take remaining width */
-    min-width:0;
-  }
-  .expense-header{
-    flex-wrap:wrap;
-    gap:.3rem;
-  }
-  .expense-title{
-    font-size:.88rem;
-    flex:1 1 auto;
-  }
-  .expense-amount{
-    font-size:.95rem;
-    flex-shrink:0;
-  }
-  .expense-meta{
-    font-size:.72rem;
-    gap:.3rem;
-  }
-  .expense-notes{
-    font-size:.72rem;
-  }
-  .expense-actions{
-    width:100%;
-    justify-content:flex-end;
-    margin-top:.3rem;
-    padding-top:.3rem;
-    border-top:1px solid var(--line);
-  }
-  .btn-action{
-    width:34px;
-    height:34px;
-    font-size:.9rem;
-  }
+  .btn-action{width:34px;height:34px;font-size:.9rem}
+  .expense-card{padding:.7rem;gap:.5rem;flex-wrap:nowrap}
+  .expense-icon{width:36px;height:36px;font-size:1.1rem;flex-shrink:0}
+  .expense-body{min-width:0;flex:1}
+  .expense-title{font-size:.88rem;overflow-wrap:break-word;hyphens:auto}
+  .expense-amount{font-size:.95rem}
+  .expense-meta{font-size:.72rem;gap:.3rem}
+  .expense-notes{font-size:.72rem}
+  .expense-actions{flex-shrink:0}
+  .overview-grid{grid-template-columns:1fr}
+  .campaign-name{font-size:.95rem}
+  .campaign-name small{font-size:.68rem}
 }
-  @media (max-width:400px){
-  .expense-card{
-    padding:.6rem;
-    gap:.4rem;
-  }
-  .expense-icon{
-    width:32px;
-    height:32px;
-    font-size:1rem;
-    border-radius:8px;
-  }
-  .expense-body{
-    flex:1 1 calc(100% - 40px);
-  }
-  .expense-title{
-    font-size:.82rem;
-  }
-  .expense-amount{
-    font-size:.88rem;
-  }
-  .expense-meta{
-    font-size:.68rem;
-    gap:.25rem;
-  }
-  .expense-notes{
-    font-size:.72rem;
-  }
-  .expense-actions{
-    gap:.2rem;
-  }
-  .btn-action{
-    width:30px;
-    height:30px;
-    font-size:.85rem;
-  }
-  .badge{
-    font-size:.65rem;
-    padding:.2rem .4rem;
-  }
+@media (max-width:400px){
   .receipt-paper.cols-48{font-size:calc(9.4px*var(--scale,1))}
   .brand #org-title{max-width:36vw}
   .pad button{height:52px;font-size:1.15rem}
+  .expense-card{padding:.6rem;gap:.4rem}
+  .expense-icon{width:32px;height:32px;font-size:1rem;border-radius:8px}
+  .expense-body{flex:1 1 calc(100% - 40px)}
+  .expense-title{font-size:.82rem}
+  .expense-amount{font-size:.88rem}
+  .expense-meta{font-size:.68rem;gap:.25rem}
+  .expense-notes{font-size:.72rem}
+  .expense-actions{gap:.2rem}
+  .btn-action{width:30px;height:30px;font-size:.85rem}
+  .badge{font-size:.65rem;padding:.2rem .4rem}
 }
-
 @media (max-width:360px){
-  .expense-card{
-    padding:.5rem;
-    gap:.35rem;
-  }
-  .expense-icon{
-    width:28px;
-    height:28px;
-    font-size:.9rem;
-  }
-  .expense-body{
-    flex:1 1 calc(100% - 35px);
-  }
-  .expense-title{
-    font-size:.78rem;
-  }
-  .expense-amount{
-    font-size:.82rem;
-  }
-  .expense-meta{
-    font-size:.65rem;
-  }
-  .expense-notes{
-    font-size:.68rem;
-  }
-  .btn-action{
-    width:28px;
-    height:28px;
-    font-size:.8rem;
-  }
-  .badge{
-    font-size:.6rem;
-    padding:.15rem .35rem;
-  }
+  .expense-card{padding:.5rem;gap:.35rem}
+  .expense-icon{width:28px;height:28px;font-size:.9rem}
+  .expense-body{flex:1 1 calc(100% - 35px)}
+  .expense-title{font-size:.78rem}
+  .expense-amount{font-size:.82rem}
+  .expense-meta{font-size:.65rem}
+  .expense-notes{font-size:.68rem}
+  .btn-action{width:28px;height:28px;font-size:.8rem}
+  .badge{font-size:.6rem;padding:.15rem .35rem}
+  .expense-actions{width:100%;justify-content:flex-end;margin-top:.3rem;padding-top:.3rem;border-top:1px solid var(--line)}
 }
 @media (hover:none) and (pointer:coarse){
   .preview-controls-header{padding:1rem}
@@ -727,7 +664,7 @@ body.offline .offline-banner{display:block}
       <span class="mark">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l3 3v17l-2-1-2 1-2-1-2 1-2-1-2 1V2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
       </span>
-      <span class="btext"><span id="org-title">Donation POS</span><small>Offline Till &amp; Thermal Receipts</small></span>
+      <span class="btext"><span id="org-title">Donation POS</span><small>Offline till &amp; thermal receipts</small></span>
     </div>
     <div class="spacer"></div>
     <span id="till-badge" class="badge gray">Till Closed</span>
@@ -742,6 +679,7 @@ body.offline .offline-banner{display:block}
     <a href="#/dashboard" data-nav="dashboard"><span class="ri">📊</span><span class="rl">Dashboard</span></a>
     <a href="#/donate" data-nav="donate"><span class="ri">➕</span><span class="rl">Quick Donate</span></a>
     <a href="#/donors" data-nav="donors"><span class="ri">👥</span><span class="rl">Donors</span></a>
+    <a href="#/campaigns" data-nav="campaigns"><span class="ri">🎯</span><span class="rl">Campaigns</span></a>
     <a href="#/expenses" data-nav="expenses"><span class="ri">💸</span><span class="rl">Expenses</span></a>
     <a href="#/donations" data-nav="donations"><span class="ri">🧾</span><span class="rl">Donations</span></a>
     <a href="#/reports" data-nav="reports"><span class="ri">📈</span><span class="rl">Reports</span></a>
@@ -754,7 +692,7 @@ body.offline .offline-banner{display:block}
 </div>
 <nav class="mobilenav" aria-label="Mobile">
   <a href="#/dashboard" data-nav="dashboard"><span class="mn-i">📊</span><span>Home</span></a>
-  <a href="#/donations" data-nav="donations"><span class="mn-i">🧾</span><span>Receipts</span></a>
+  <a href="#/campaigns" data-nav="campaigns"><span class="mn-i">🎯</span><span>Campaigns</span></a>
   <a href="#/donate" data-nav="donate" class="cta"><span class="mn-i">➕</span><span>Donate</span></a>
   <a href="#/till" data-nav="till"><span class="mn-i">💰</span><span>Till</span></a>
   <a href="#/expenses" data-nav="expenses"><span class="mn-i">💸</span><span>Expenses</span></a>
@@ -765,7 +703,7 @@ body.offline .offline-banner{display:block}
     <span class="mm-mark">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l3 3v17l-2-1-2 1-2-1-2 1-2-1-2 1V2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
     </span>
-    <span class="mm-id"><b id="mm-org">Donation POS</b><small>Offline Donation Register</small></span>
+    <span class="mm-id"><b id="mm-org">Donation POS</b><small>Offline donation register</small></span>
     <button class="x" id="mm-close" aria-label="Close menu">✕</button>
   </div>
   <div class="mm-status">
@@ -776,12 +714,13 @@ body.offline .offline-banner{display:block}
     <a href="#/dashboard" data-mnav="dashboard" style="--i:0"><span class="mi">📊</span><span class="mt"><span class="ml">Dashboard</span><span class="ms">Totals, trend &amp; recent receipts</span></span><span class="mc">›</span></a>
     <a href="#/donate" data-mnav="donate" style="--i:1"><span class="mi">➕</span><span class="mt"><span class="ml">Quick Donate</span><span class="ms">Number pad, donor &amp; receipt</span></span><span class="mc">›</span></a>
     <a href="#/donors" data-mnav="donors" style="--i:2"><span class="mi">👥</span><span class="mt"><span class="ml">Donors</span><span class="ms">Registry, search &amp; history</span></span><span class="mc">›</span></a>
-    <a href="#/expenses" data-mnav="expenses" style="--i:3"><span class="mi">💸</span><span class="mt"><span class="ml">Expenses</span><span class="ms">Track operational costs</span></span><span class="mc">›</span></a>
-    <a href="#/donations" data-mnav="donations" style="--i:4"><span class="mi">🧾</span><span class="mt"><span class="ml">Donations</span><span class="ms">Filter, void, reprint, export</span></span><span class="mc">›</span></a>
-    <a href="#/reports" data-mnav="reports" style="--i:5"><span class="mi">📈</span><span class="mt"><span class="ml">Reports</span><span class="ms">Collection, donor &amp; summary reports</span></span><span class="mc">›</span></a>
-    <a href="#/till" data-mnav="till" style="--i:6"><span class="mi">💰</span><span class="mt"><span class="ml">Till Register</span><span class="ms">Open, cash moves, Z-report</span></span><span class="mc">›</span></a>
-    <a href="#/settings" data-mnav="settings" style="--i:7"><span class="mi">⚙️</span><span class="mt"><span class="ml">Settings</span><span class="ms">Org, paper, backup &amp; restore</span></span><span class="mc">›</span></a>
-    <a href="#" id="mm-lock" class="lock-item" data-mnav="lock" style="--i:8" hidden><span class="mi">🔒</span><span class="mt"><span class="ml">Lock Now</span><span class="ms">Secure the app immediately</span></span><span class="mc">›</span></a>
+    <a href="#/campaigns" data-mnav="campaigns" style="--i:3"><span class="mi">🎯</span><span class="mt"><span class="ml">Campaigns</span><span class="ms">Goals, progress &amp; charts</span></span><span class="mc">›</span></a>
+    <a href="#/expenses" data-mnav="expenses" style="--i:4"><span class="mi">💸</span><span class="mt"><span class="ml">Expenses</span><span class="ms">Track operational costs</span></span><span class="mc">›</span></a>
+    <a href="#/donations" data-mnav="donations" style="--i:5"><span class="mi">🧾</span><span class="mt"><span class="ml">Donations</span><span class="ms">Filter, void, reprint, export</span></span><span class="mc">›</span></a>
+    <a href="#/reports" data-mnav="reports" style="--i:6"><span class="mi">📈</span><span class="mt"><span class="ml">Reports</span><span class="ms">Collection, donor &amp; summary reports</span></span><span class="mc">›</span></a>
+    <a href="#/till" data-mnav="till" style="--i:7"><span class="mi">💰</span><span class="mt"><span class="ml">Till Register</span><span class="ms">Open, cash moves, Z-report</span></span><span class="mc">›</span></a>
+    <a href="#/settings" data-mnav="settings" style="--i:8"><span class="mi">⚙️</span><span class="mt"><span class="ml">Settings</span><span class="ms">Org, paper, backup &amp; restore</span></span><span class="mc">›</span></a>
+    <a href="#" id="mm-lock" class="lock-item" data-mnav="lock" style="--i:9" hidden><span class="mi">🔒</span><span class="mt"><span class="ml">Lock Now</span><span class="ms">Secure the app immediately</span></span><span class="mc">›</span></a>
   </nav>
   <div class="mm-foot">
     <button class="btn amber block" id="mm-install">📲 Install App</button>
@@ -906,7 +845,7 @@ document.getElementById('forgot-pin').addEventListener('click',()=>{
     inp.oninput=()=>btn.disabled=inp.value.trim()!=='WIPE';
     el.querySelector('[data-c]').onclick=close;
     btn.onclick=async()=>{
-      for(const k of['config','donors','donations','tillSessions','expenses'])await localforage.removeItem(k);
+      for(const k of['config','donors','donations','tillSessions','expenses','campaigns'])await localforage.removeItem(k);
       cache.clear();isLocked=false;
       const ls=document.getElementById('lock-screen');
       ls.hidden=true;ls.setAttribute('aria-hidden','true');
@@ -937,20 +876,20 @@ function seedData(){
     {id:'d5',donorCode:'DNR-2026-0005',memberNo:'MEM-2026-0005',name:'Usman Ghani',phone:'03001234567',email:'usman@example.com',idCardNumber:'42101-5678901-5',address:'Malir',notes:'',photoUrl:'',createdAt:at(14,13,10),memberSince:at(14,13,10)},
     {id:'d6',donorCode:'DNR-2026-0006',memberNo:'MEM-2026-0006',name:'Hira Qureshi',phone:'+923115556667',email:'hira@example.com',idCardNumber:'42101-6789012-6',address:'PECHS',notes:'',photoUrl:'',createdAt:at(7,16,30),memberSince:at(7,16,30)}
   ];
-  const mk=(n,donorId,donorName,amount,purpose,mode,days,h,m,status='active',voidReason='',till=null)=>({id:'don'+n,receiptNo:`RCPT-${dateStamp(new Date(at(days,h,m)))}-${pad(n)}`,donorId,donorName,amount,purpose,paymentMode:mode,notes:mode==='Cheque'?'Cheque #00'+(120+n):'',cashier:'Ayesha Khan',tillSessionId:till,createdAt:at(days,h,m),status,voidReason});
+  const mk=(n,donorId,donorName,amount,purpose,mode,days,h,m,status='active',voidReason='',till=null,campaignId=null)=>({id:'don'+n,receiptNo:`RCPT-${dateStamp(new Date(at(days,h,m)))}-${pad(n)}`,donorId,donorName,amount,purpose,paymentMode:mode,notes:mode==='Cheque'?'Cheque #00'+(120+n):'',cashier:'Ayesha Khan',tillSessionId:till,campaignId,createdAt:at(days,h,m),status,voidReason});
   const donations=[
-    mk(1,'d1','Imran Sheikh',50000,'General','Cash',1,10,15,'active','','t-yest'),
-    mk(2,'d2','Fatima Noor',250000,'Building','Cheque',1,11,0,'active','','t-yest'),
-    mk(3,null,'Walk-in',20000,'General','Cash',1,12,30,'active','','t-yest'),
-    mk(4,'d3','Bilal Ahmed',100000,'Event','Cash',1,15,45,'void','Wrong purpose entered','t-yest'),
-    mk(5,'d4','Sana Tariq',500000,'Building','Cheque',0,9,20,'active','','t-open'),
-    mk(6,null,'Walk-in',10000,'General','Cash',0,9,50,'active','','t-open'),
-    mk(7,'d1','Imran Sheikh',150000,'Zakat','Cash',0,10,25,'active','','t-open'),
-    mk(8,'d5','Usman Ghani',250000,'Event','Cheque',0,11,10,'active','','t-open'),
-    mk(9,'d6','Hira Qureshi',50000,'General','Cash',0,12,5,'active','','t-open'),
-    mk(10,null,'Walk-in',100000,'Building','Cash',0,12,40,'active','','t-open'),
-    mk(11,'d2','Fatima Noor',200000,'General','Cash',3,14,0),
-    mk(12,'d4','Sana Tariq',75000,'Event','Cheque',5,16,20)
+    mk(1,'d1','Imran Sheikh',50000,'General','Cash',1,10,15,'active','','t-yest','c1'),
+    mk(2,'d2','Fatima Noor',250000,'Building','Cheque',1,11,0,'active','','t-yest','c2'),
+    mk(3,null,'Walk-in',20000,'General','Cash',1,12,30,'active','','t-yest',null),
+    mk(4,'d3','Bilal Ahmed',100000,'Event','Cash',1,15,45,'void','Wrong purpose entered','t-yest',null),
+    mk(5,'d4','Sana Tariq',500000,'Building','Cheque',0,9,20,'active','','t-open','c2'),
+    mk(6,null,'Walk-in',10000,'General','Cash',0,9,50,'active','','t-open',null),
+    mk(7,'d1','Imran Sheikh',150000,'Zakat','Cash',0,10,25,'active','','t-open','c1'),
+    mk(8,'d5','Usman Ghani',250000,'Event','Cheque',0,11,10,'active','','t-open','c1'),
+    mk(9,'d6','Hira Qureshi',50000,'General','Cash',0,12,5,'active','','t-open','c1'),
+    mk(10,null,'Walk-in',100000,'Building','Cash',0,12,40,'active','','t-open','c2'),
+    mk(11,'d2','Fatima Noor',200000,'General','Cash',3,14,0,'active','','','c1'),
+    mk(12,'d4','Sana Tariq',75000,'Event','Cheque',5,16,20,'active','','','c1')
   ];
   const expenses=[
     {id:'exp1',expenseNo:`EXP-${dateStamp(new Date(at(2,9,0)))}-001`,amount:150000,category:'Rent',description:'Monthly office rent',date:at(2,9,0),paymentMode:'Cheque',notes:'Cheque #4451',createdBy:'Ayesha Khan',createdAt:at(2,9,0),status:'active',voidReason:''},
@@ -959,19 +898,24 @@ function seedData(){
     {id:'exp4',expenseNo:`EXP-${dateStamp(new Date(at(0,10,0)))}-004`,amount:80000,category:'Utilities',description:'Electricity bill',date:at(0,10,0),paymentMode:'Cheque',notes:'K-Electric bill',createdBy:'Ayesha Khan',createdAt:at(0,10,0),status:'active',voidReason:''},
     {id:'exp5',expenseNo:`EXP-${dateStamp(new Date(at(0,13,0)))}-005`,amount:35000,category:'Food',description:'Team lunch',date:at(0,13,0),paymentMode:'Cash',notes:'',createdBy:'Ayesha Khan',createdAt:at(0,13,0),status:'active',voidReason:''}
   ];
+  const campaigns=[
+    {id:'c1',name:'Ramadan Drive 2026',targetAmount:20000000,startDate:at(30,0,0),endDate:at(-5,23,59),active:true,description:'Annual Ramadan fundraising',createdAt:at(30,0,0),updatedAt:at(30,0,0)},
+    {id:'c2',name:'Mosque Building Fund',targetAmount:50000000,startDate:at(90,0,0),endDate:at(180,23,59),active:true,description:'New mosque construction',createdAt:at(90,0,0),updatedAt:at(90,0,0)},
+    {id:'c3',name:'Winter Relief 2025',targetAmount:5000000,startDate:at(120,0,0),endDate:at(60,23,59),active:false,description:'Completed winter relief',createdAt:at(120,0,0),updatedAt:at(60,0,0)}
+  ];
   const yCash=donations.filter(d=>d.tillSessionId==='t-yest'&&d.status==='active'&&d.paymentMode==='Cash').reduce((s,d)=>s+d.amount,0);
   const expected=50000-10000+yCash;
   const tillSessions=[
     {id:'t-yest',openedBy:'Ayesha Khan',openedAt:at(1,9,0),openingCash:50000,cashIn:0,cashOut:10000,closedBy:'Ayesha Khan',closedAt:at(1,18,0),expectedClosingCash:expected,actualClosingCash:expected,variance:0,status:'closed',transactions:[{type:'out',amount:10000,reason:'Petrol for pickup',at:at(1,13,0)}]},
     {id:'t-open',openedBy:'Ayesha Khan',openedAt:at(0,9,0),openingCash:50000,cashIn:20000,cashOut:5000,closedBy:null,closedAt:null,expectedClosingCash:null,actualClosingCash:null,variance:null,status:'open',transactions:[{type:'in',amount:20000,reason:'Float top-up',at:at(0,9,5)},{type:'out',amount:5000,reason:'Receipt rolls',at:at(0,10,0)}]}
   ];
-  return{config:cfg,donors,donations,tillSessions,expenses};
+  return{config:cfg,donors,donations,tillSessions,expenses,campaigns};
 }
 async function initData(){
   let cfg=await getStore('config');
-  if(!cfg){const s=seedData();for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,s[k]);return s;}
-  if(cfg.wiped){return{config:cfg,donors:[],donations:[],tillSessions:[],expenses:[]};}
-  for(const k of['donors','donations','tillSessions','expenses']){const v=await getStore(k);if(!Array.isArray(v))await setStore(k,[]);}
+  if(!cfg){const s=seedData();for(const k of['config','donors','donations','tillSessions','expenses','campaigns'])await setStore(k,s[k]);return s;}
+  if(cfg.wiped){return{config:cfg,donors:[],donations:[],tillSessions:[],expenses:[],campaigns:[]};}
+  for(const k of['donors','donations','tillSessions','expenses','campaigns']){const v=await getStore(k);if(!Array.isArray(v))await setStore(k,[]);}
   let changed=false;
   if(!cfg.nextMemberSeq){cfg.nextMemberSeq=1;changed=true;}
   if(!cfg.cardTheme){cfg.cardTheme='forest';changed=true;}
@@ -979,13 +923,13 @@ async function initData(){
   if(!cfg.expensePrefix){cfg.expensePrefix='EXP';changed=true;}
   if(!cfg.purposes||!cfg.purposes.length){cfg.purposes=[...DEFAULT_PURPOSES];changed=true;}
   if(changed)await setStore('config',cfg);
-  return{config:cfg,donors:await getStore('donors',[]),donations:await getStore('donations',[]),tillSessions:await getStore('tillSessions',[]),expenses:await getStore('expenses',[])};
+  return{config:cfg,donors:await getStore('donors',[]),donations:await getStore('donations',[]),tillSessions:await getStore('tillSessions',[]),expenses:await getStore('expenses',[]),campaigns:await getStore('campaigns',[])};
 }
 
 /* ================= app namespace ================= */
 window.App={
-  version:'3.4.1',
-  state:{config:null,donors:[],donations:[],tillSessions:[],expenses:[],online:navigator.onLine,route:'dashboard'},
+  version:'3.5.1',
+  state:{config:null,donors:[],donations:[],tillSessions:[],expenses:[],campaigns:[],online:navigator.onLine,route:'dashboard'},
   ui:{donations:{q:'',from:'',to:'',mode:'',purpose:'',status:'',sort:'date',dir:'desc',selected:new Set()},donors:{q:''},donate:{amount:'',donorId:null},expenses:{q:'',from:'',to:'',category:'',mode:'',status:''}},
   toast(msg,type='info',action=null){const el=document.createElement('div');el.className='toast '+type;el.innerHTML=`<span>${esc(msg)}</span>`;if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.fn();el.remove();};el.appendChild(b);}document.getElementById('toasts').appendChild(el);setTimeout(()=>el.remove(),action?8000:3500);},
   navigate(h){location.hash=h;},
@@ -1004,7 +948,7 @@ window.App={
     document.getElementById('mm-org').textContent=org;
     document.getElementById('storage-mode').textContent=storageMode;
     document.getElementById('mm-storage').textContent=storageMode;
-    document.getElementById('footer-counts').textContent=`${App.state.donors.length} donors · ${App.state.donations.length} receipts · ${App.state.expenses.length} expenses`;
+    document.getElementById('footer-counts').textContent=`${App.state.donors.length} donors · ${App.state.donations.length} receipts · ${App.state.campaigns.filter(c=>c.active).length} campaigns`;
     syncLockUI();
   }
 };
@@ -1064,6 +1008,7 @@ async function buildReceipt(d,cfg,donor,cols,o={}){
   row('Receipt',d.receiptNo,'r-bold');row('Date',fmtDT(d.createdAt));row('Cashier',d.cashier||cfg.cashierName||'');row('Donor',d.donorName||'Walk-in');
   if(donor?.donorCode)row('Code',donor.donorCode);
   row('Purpose',d.purpose||'General');row('Mode',d.paymentMode||'Cash');
+  if(d.campaignId){const camp=App.state.campaigns.find(c=>c.id===d.campaignId);if(camp)row('Campaign',camp.name);}
   if(d.notes)row('Notes',d.notes,'r-dim');
   sep('-');row('TOTAL',money2(d.amount,cfg.currency),'r-total');sep('-');
   L.push({t:'In words:',cls:'r-dim'});wrapText(amountWords(d.amount,cfg.currency),cols).forEach(x=>L.push({t:x,cls:'r-words'}));blank();
@@ -1369,31 +1314,31 @@ async function screenExpenses(){
     }
     if(!rows.length){$('#elist').innerHTML=empty('🔎','No expenses match the current filters.');return;}
     $('#elist').innerHTML=`<div class="list" style="padding:.4rem">${rows.map(e=>{
-  const isVoid=e.status==='void';
-  const icon=EXPENSE_ICONS[e.category]||'📝';
-  return `<div class="expense-card" data-id="${e.id}" style="${isVoid?'opacity:.55':''}">
-    <div class="expense-icon">${icon}</div>
-    <div class="expense-body">
-      <div class="expense-header">
-        <div class="expense-title ${isVoid?'strike':''}">${esc(e.description)}</div>
-        <div class="expense-amount ${isVoid?'strike':''}">${money(e.amount,cfg.currency)}</div>
-      </div>
-      <div class="expense-meta">
-        <span class="badge gray">${esc(e.expenseNo)}</span>
-        <span class="badge purple">${esc(e.category)}</span>
-        <span class="badge ${e.paymentMode==='Cash'?'green':'blue'}">${esc(e.paymentMode)}</span>
-        <span>${fmtDate(e.date||e.createdAt)}</span>
-        ${isVoid?`<span class="badge red">Void</span>`:''}
-      </div>
-      ${e.notes?`<div class="expense-notes">${esc(e.notes)}</div>`:''}
-      ${isVoid&&e.voidReason?`<div class="expense-notes" style="color:var(--red)">Reason: ${esc(e.voidReason)}</div>`:''}
-    </div>
-    <div class="expense-actions">
-      ${isVoid?`<button class="btn-action blue" data-restore="${e.id}" title="Restore">↺</button>`:`<button class="btn-action" data-edit="${e.id}" title="Edit">✏️</button><button class="btn-action danger" data-void="${e.id}" title="Void">✕</button>`}
-      <button class="btn-action danger" data-del="${e.id}" title="Delete">🗑</button>
-    </div>
-  </div>`;
-}).join('')}</div>`;
+      const isVoid=e.status==='void';
+      const icon=EXPENSE_ICONS[e.category]||'📝';
+      return `<div class="expense-card" data-id="${e.id}" style="${isVoid?'opacity:.55':''}">
+        <div class="expense-icon">${icon}</div>
+        <div class="expense-body">
+          <div class="expense-header">
+            <div class="expense-title ${isVoid?'strike':''}">${esc(e.description)}</div>
+            <div class="expense-amount ${isVoid?'strike':''}">${money(e.amount,cfg.currency)}</div>
+          </div>
+          <div class="expense-meta">
+            <span class="badge gray">${esc(e.expenseNo)}</span>
+            <span class="badge purple">${esc(e.category)}</span>
+            <span class="badge ${e.paymentMode==='Cash'?'green':'blue'}">${esc(e.paymentMode)}</span>
+            <span>${fmtDate(e.date||e.createdAt)}</span>
+            ${isVoid?`<span class="badge red">Void</span>`:''}
+          </div>
+          ${e.notes?`<div class="expense-notes">${esc(e.notes)}</div>`:''}
+          ${isVoid&&e.voidReason?`<div class="expense-notes" style="color:var(--red)">Reason: ${esc(e.voidReason)}</div>`:''}
+        </div>
+        <div class="expense-actions">
+          ${isVoid?`<button class="btn-action blue" data-restore="${e.id}" title="Restore">↺</button>`:`<button class="btn-action" data-edit="${e.id}" title="Edit">✏️</button><button class="btn-action danger" data-void="${e.id}" title="Void">✕</button>`}
+          <button class="btn-action danger" data-del="${e.id}" title="Delete">🗑</button>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
 
     $('#elist').querySelectorAll('[data-edit]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const e=expenseById(b.dataset.edit);if(e)addExpenseModal(e,draw);});
     $('#elist').querySelectorAll('[data-void]').forEach(b=>b.onclick=ev=>{
@@ -1434,6 +1379,198 @@ async function screenExpenses(){
   }));
   $('#ereset').onclick=()=>{Object.assign(f,{q:'',from:'',to:'',category:'',mode:'',status:''});['eq','efrom','eto','ecat','emode','estatus'].forEach(id=>$('#'+id).value='');draw();};
   draw();
+}
+
+/* ================= Campaigns ================= */
+async function persistCampaigns(){await setStore('campaigns',App.state.campaigns);}
+const campaignById=id=>App.state.campaigns.find(c=>c.id===id)||null;
+
+function campaignStats(c){
+  const donations=App.state.donations.filter(d=>d.campaignId===c.id&&d.status==='active');
+  const raised=donations.reduce((s,d)=>s+d.amount,0);
+  const donorCount=new Set(donations.map(d=>d.donorId).filter(Boolean)).size;
+  const walkInCount=donations.filter(d=>!d.donorId).length;
+  const avg=donations.length?Math.round(raised/donations.length):0;
+  const pct=c.targetAmount>0?Math.min(100,(raised/c.targetAmount)*100):0;
+  const now=Date.now();
+  const started=new Date(c.startDate).getTime()<=now;
+  const ended=new Date(c.endDate).getTime()<now;
+  const daysLeft=ended?0:Math.ceil((new Date(c.endDate).getTime()-now)/(1000*60*60*24));
+  return{raised,donorCount,walkInCount,avg,pct,started,ended,daysLeft,count:donations.length};
+}
+
+function campaignDailyChart(c,days=14){
+  const now=new Date();
+  const data=[];
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i);d.setHours(0,0,0,0);
+    const k=dateKey(d.toISOString());
+    const sum=App.state.donations.filter(x=>x.campaignId===c.id&&x.status==='active'&&dateKey(x.createdAt)===k).reduce((s,x)=>s+x.amount,0);
+    data.push({date:d,label:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),sum});
+  }
+  return data;
+}
+
+async function addCampaignModal(editing=null,onSaved){
+  const c=editing||{name:'',targetAmount:'',startDate:dateStamp(),endDate:'',description:'',active:true};
+  const isEdit=!!editing;
+  const body=`
+    <div class="field"><label>Campaign Name *</label><input id="c-name" maxlength="80" value="${esc(c.name)}" placeholder="e.g. Ramadan Drive 2026"></div>
+    <div class="field"><label>Target Amount (${esc(App.state.config.currency)}) *</label><input id="c-target" type="number" inputmode="decimal" step="0.01" min="0.01" value="${c.targetAmount?((Number(c.targetAmount)/100).toFixed(2)):''}" placeholder="0.00"></div>
+    <div class="grid cols-2">
+      <div class="field"><label>Start Date *</label><input id="c-start" type="date" value="${c.startDate||''}"></div>
+      <div class="field"><label>End Date *</label><input id="c-end" type="date" value="${c.endDate||''}"></div>
+    </div>
+    <div class="field"><label>Description</label><textarea id="c-desc" rows="2" maxlength="300">${esc(c.description||'')}</textarea></div>
+    <div class="field row"><label style="margin:0">Active (shown in Donate)</label><span class="switch"><input type="checkbox" id="c-active" ${c.active!==false?'checked':''}><i></i></span></div>
+  `;
+  modal({title:isEdit?'Edit Campaign':'New Campaign',body,footer:`<button class="btn ghost" data-cancel>Cancel</button><button class="btn primary" data-save>${isEdit?'Update Campaign':'Create Campaign'}</button>`,onMount(el,close){
+    el.querySelector('[data-cancel]').onclick=close;
+    el.querySelector('[data-save]').onclick=async()=>{
+      const name=el.querySelector('#c-name').value.trim();
+      const target=parseMoney(el.querySelector('#c-target').value);
+      const start=el.querySelector('#c-start').value;
+      const end=el.querySelector('#c-end').value;
+      if(!name){App.toast('Name is required','warning');return;}
+      if(!target||target<=0){App.toast('Enter a valid target amount','warning');return;}
+      if(!start){App.toast('Start date is required','warning');return;}
+      if(!end){App.toast('End date is required','warning');return;}
+      if(new Date(end)<=new Date(start)){App.toast('End date must be after start date','warning');return;}
+      const desc=el.querySelector('#c-desc').value.trim();
+      const active=el.querySelector('#c-active').checked;
+      if(isEdit){
+        Object.assign(editing,{name,targetAmount:target,startDate:new Date(start+'T00:00:00').toISOString(),endDate:new Date(end+'T23:59:59').toISOString(),description:desc,active,updatedAt:nowISO()});
+        await persistCampaigns();App.toast('Campaign updated','success');
+      }else{
+        const camp={id:uid(),name,targetAmount:target,startDate:new Date(start+'T00:00:00').toISOString(),endDate:new Date(end+'T23:59:59').toISOString(),description:desc,active,createdAt:nowISO(),updatedAt:nowISO()};
+        App.state.campaigns.push(camp);
+        await persistCampaigns();
+        App.toast(`Campaign "${name}" created`,'success');
+      }
+      App.syncBadges();close();onSaved?.();
+    };
+  }});
+}
+
+async function toggleCampaignActive(id){
+  const c=campaignById(id);if(!c)return;
+  c.active=!c.active;c.updatedAt=nowISO();
+  await persistCampaigns();
+  App.toast(`Campaign ${c.active?'activated':'deactivated'}`,'info');
+  App.syncBadges();
+  screenCampaigns();
+}
+
+async function deleteCampaign(id){
+  const c=campaignById(id);if(!c)return;
+  const linked=App.state.donations.filter(d=>d.campaignId===id).length;
+  if(linked){
+    confirmModal('Delete Campaign?',`<b>${esc(c.name)}</b> has ${linked} linked donation(s). Deleting the campaign will <b>not</b> delete those donations — they will just lose their campaign link.`,async()=>{
+      App.state.donations.forEach(d=>{if(d.campaignId===id)d.campaignId=null;});
+      await persistDonations();
+      const i=App.state.campaigns.findIndex(x=>x.id===id);
+      if(i>=0)App.state.campaigns.splice(i,1);
+      await persistCampaigns();
+      App.toast('Campaign deleted','warning');
+      App.syncBadges();
+      screenCampaigns();
+    },'Delete Campaign',true);
+  }else{
+    confirmModal('Delete Campaign?',`Permanently delete <b>${esc(c.name)}</b>?`,async()=>{
+      const i=App.state.campaigns.findIndex(x=>x.id===id);
+      if(i>=0)App.state.campaigns.splice(i,1);
+      await persistCampaigns();
+      App.toast('Campaign deleted','warning');
+      App.syncBadges();
+      screenCampaigns();
+    },'Delete Campaign',true);
+  }
+}
+
+async function screenCampaigns(){
+  const campaigns=App.state.campaigns.slice().sort((a,b)=>{
+    if(a.active!==b.active)return a.active?-1:1;
+    return new Date(b.createdAt).getTime()-new Date(a.createdAt).getTime();
+  });
+  const activeCampaigns=campaigns.filter(c=>c.active);
+  const activeCount=activeCampaigns.length;
+  const totalRaised=campaigns.reduce((s,c)=>s+campaignStats(c).raised,0);
+
+  app.innerHTML=head('Campaigns','Track fundraising goals and progress',`<button class="btn primary" id="add-campaign">🎯 New Campaign</button>`)+`
+  <div class="grid cols-4" style="margin-bottom:1rem">
+    <div class="stat g"><div class="k">Active</div><div class="v">${activeCount}</div><div class="s">campaigns</div></div>
+    <div class="stat b"><div class="k">Total Raised</div><div class="v">${money(totalRaised,App.state.config.currency)}</div><div class="s">across all campaigns</div></div>
+    <div class="stat a"><div class="k">Total Campaigns</div><div class="v">${campaigns.length}</div><div class="s">created</div></div>
+    <div class="stat m"><div class="k">Completed</div><div class="v">${campaigns.filter(c=>campaignStats(c).pct>=100).length}</div><div class="s">goals reached</div></div>
+  </div>
+
+  ${activeCampaigns.length?`
+  <div class="campaign-overview">
+    <div class="hd">📊 Campaign Progress (last 14 days)<span class="sub">Tap a campaign card below for full details</span></div>
+    <div class="overview-grid">
+      ${activeCampaigns.map(c=>{
+        const s=campaignStats(c);
+        const chart=campaignDailyChart(c,14);
+        const maxChart=Math.max(1,...chart.map(d=>d.sum));
+        const fillPct=Math.min(100,s.pct);
+        return `<div class="overview-item">
+          <div class="oi-head">
+            <div class="oi-name" title="${esc(c.name)}">${esc(c.name)}</div>
+            <div class="oi-pct ${s.pct>100?'over':''}">${fillPct.toFixed(0)}%</div>
+          </div>
+          <div class="oi-bar">
+            ${chart.map(d=>{
+              const h=d.sum>0?Math.max(4,(d.sum/maxChart)*100):0;
+              return `<div class="ob ${h===0?'empty':''}" style="height:${h}%" title="${d.label}: ${money(d.sum,App.state.config.currency)}"></div>`;
+            }).join('')}
+          </div>
+          <div class="oi-foot">
+            <span><b>${money(s.raised,App.state.config.currency)}</b> raised</span>
+            <span>${s.daysLeft>0?s.daysLeft+' days left':'Ended'}</span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+  `:''}
+
+  <div id="campaign-list">
+    ${campaigns.length?campaigns.map(c=>{
+      const s=campaignStats(c);
+      const statusClass=s.ended?'overdue':(!c.active?'inactive':'');
+      const statusLabel=s.ended?'Ended':(!c.active?'Inactive':'Active');
+      const statusBadge=s.ended?'overdue':(!c.active?'inactive':'active');
+      const fillPct=Math.min(100,s.pct);
+      return `<div class="campaign-card ${statusClass}">
+        <div class="campaign-head">
+          <div class="campaign-name">
+            ${esc(c.name)}
+            <small>${esc(c.description||'No description')} · ${fmtDate(c.startDate)} → ${fmtDate(c.endDate)}</small>
+          </div>
+          <span class="campaign-badge ${statusBadge}">${statusLabel}</span>
+        </div>
+        <div class="campaign-progress">
+          <div class="progress-bar"><div class="progress-fill ${s.pct>100?'over':''}" style="width:${fillPct}%"></div></div>
+          <div class="progress-text">
+            <span><b>${money(s.raised,App.state.config.currency)}</b> raised of ${money(c.targetAmount,App.state.config.currency)}</span>
+            <span><b>${s.pct.toFixed(1)}%</b>${s.daysLeft>0?` · ${s.daysLeft} days left`:''}</span>
+          </div>
+        </div>
+        <div class="campaign-actions">
+          <button class="btn sm ${c.active?'ghost':'primary'}" data-toggle="${c.id}">${c.active?'⏸ Pause':'▶ Activate'}</button>
+          <button class="btn sm" data-edit="${c.id}">✏️ Edit</button>
+          <button class="btn sm danger" data-del="${c.id}">🗑 Delete</button>
+        </div>
+      </div>`;
+    }).join(''):`<div class="campaign-empty"><div class="big">🎯</div><p>No campaigns yet. Create your first fundraising campaign.</p><button class="btn primary" id="empty-add">🎯 New Campaign</button></div>`}
+  </div>`;
+
+  const $=s=>app.querySelector(s);
+  $('#add-campaign').onclick=()=>addCampaignModal(null,screenCampaigns);
+  $('#empty-add')?.addEventListener('click',()=>addCampaignModal(null,screenCampaigns));
+  $('#campaign-list').querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>toggleCampaignActive(b.dataset.toggle));
+  $('#campaign-list').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const c=campaignById(b.dataset.edit);if(c)addCampaignModal(c,screenCampaigns);});
+  $('#campaign-list').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteCampaign(b.dataset.del));
 }
 
 /* ================= A4 Collection Report ================= */
@@ -1509,6 +1646,7 @@ async function printCollectionReport(filters){
     </div>
     ${Object.keys(byPurpose).length?`<div class="summary-box" style="margin-bottom:20px"><div class="summary-title">Donations by Purpose</div>${Object.entries(byPurpose).map(([p,a])=>`<div class="summary-row"><span>${esc(p)}:</span><span>${money(a,cfg.currency)}</span></div>`).join('')}</div>`:''}
     ${Object.keys(byCat).length?`<div class="summary-box" style="margin-bottom:20px"><div class="summary-title">Expenses by Category</div>${Object.entries(byCat).map(([c,a])=>`<div class="summary-row"><span>${esc(c)}:</span><span>${money(a,cfg.currency)}</span></div>`).join('')}</div>`:''}
+    ${App.state.campaigns.length?`<div class="summary-box" style="margin-bottom:20px"><div class="summary-title">By Campaign</div>${App.state.campaigns.map(c=>{const raised=donations.filter(d=>d.campaignId===c.id).reduce((s,d)=>s+d.amount,0);return `<div class="summary-row"><span>${esc(c.name)}:</span><span>${money(raised,cfg.currency)}</span></div>`;}).join('')}<div class="summary-row"><span>Unassigned:</span><span>${money(donations.filter(d=>!d.campaignId).reduce((s,d)=>s+d.amount,0),cfg.currency)}</span></div></div>`:''}
     ${donations.length?`<table class="report-table">
       <caption style="text-align:left;font-weight:700;padding:8px 0;color:#0b3d2e;font-size:12px">DONATIONS</caption>
       <thead><tr><th style="width:12%">Receipt #</th><th style="width:13%">Date</th><th style="width:20%">Donor</th><th style="width:12%">Purpose</th><th style="width:10%">Mode</th><th style="width:18%">Cashier</th><th style="width:15%;text-align:right">Amount</th></tr></thead>
@@ -1830,8 +1968,8 @@ async function deleteDonor(id){
   App.toast(`Deleted ${removed.name}`,'danger',{label:'Undo',fn:async()=>{App.state.donors.splice(i,0,removed);await persistDonors();App.refresh();App.syncBadges();}});
 }
 function backupJSON(){
-  const data={config:App.state.config,donors:App.state.donors,donations:App.state.donations,tillSessions:App.state.tillSessions,expenses:App.state.expenses};
-  download(JSON.stringify({app:'DonationPOS',schema:5,exportedAt:nowISO(),counts:{donors:data.donors.length,donations:data.donations.length,tillSessions:data.tillSessions.length,expenses:data.expenses.length},data},null,2),`donationpos-backup-${stampFile()}.json`);
+  const data={config:App.state.config,donors:App.state.donors,donations:App.state.donations,tillSessions:App.state.tillSessions,expenses:App.state.expenses,campaigns:App.state.campaigns};
+  download(JSON.stringify({app:'DonationPOS',schema:6,exportedAt:nowISO(),counts:{donors:data.donors.length,donations:data.donations.length,tillSessions:data.tillSessions.length,expenses:data.expenses.length,campaigns:data.campaigns.length},data},null,2),`donationpos-backup-${stampFile()}.json`);
   App.toast('Backup downloaded','success');
 }
 
@@ -1860,7 +1998,7 @@ async function screenDashboard(){
   <div class="grid cols-2">
     <div class="card"><div class="hd">📈 Last 7 Days</div><div class="bd"><div class="bars">${days.map(d=>`<div class="bar" title="${money(d.sum)}"><i style="height:${Math.max(4,d.sum/max*100)}%"></i><small>${d.label}</small></div>`).join('')}</div></div></div>
     <div class="card"><div class="hd">⚡ Quick Actions</div><div class="bd grid" style="gap:.5rem">
-      <a class="btn primary block" href="#/donate">➕ Collect Donation</a><a class="btn block" href="#/donors">👥 Register Donor</a><a class="btn purple block" href="#/expenses">💸 Add Expense</a><a class="btn block" href="#/reports">📈 Generate Reports</a>
+      <a class="btn primary block" href="#/donate">➕ Collect Donation</a><a class="btn block" href="#/donors">👥 Register Donor</a><a class="btn purple block" href="#/campaigns">🎯 Campaigns</a><a class="btn block" href="#/reports">📈 Generate Reports</a>
     </div></div>
   </div>
   <div class="card" style="margin-top:1rem"><div class="hd">🧾 Recent Receipts</div>
@@ -1878,6 +2016,11 @@ async function screenDonate(){
   const cfg=App.state.config,t=App.openTill();const ui=App.ui.donate;const presets=cfg.quickAmounts||[100,500,1000];
   const purposes=getPurposes();
   const purposeOptions=purposes.map(p=>`<option>${esc(p)}</option>`).join('');
+  const activeCampaigns=App.state.campaigns.filter(c=>c.active);
+  const campaignOptions=activeCampaigns.map(c=>{
+    const s=campaignStats(c);
+    return `<option value="${c.id}">${esc(c.name)} (${money(s.raised,cfg.currency)} / ${money(c.targetAmount,cfg.currency)})</option>`;
+  }).join('');
   app.innerHTML=head('Quick Donate',t?`Till Open · ${esc(t.openedBy)}`:'No till open — you can still record with override',`<span class="badge ${t?'green':'amber'}">${t?'Till Open':'Till Closed'}</span>`)+`
   <div class="pos">
     <div class="card"><div class="hd">💵 Amount</div><div class="bd">
@@ -1893,6 +2036,7 @@ async function screenDonate(){
           <div class="field"><label for="purpose">Purpose</label><select id="purpose">${purposeOptions}</select><input id="purpose-other" placeholder="Specify purpose…" style="margin-top:.4rem;display:none"></div>
           <div class="field"><label>Payment Mode</label><div class="pay"><label><input type="radio" name="mode" value="Cash" checked><span>💵 Cash</span></label><label><input type="radio" name="mode" value="Cheque"><span>🏦 Cheque</span></label></div></div>
         </div>
+        ${activeCampaigns.length?`<div class="field"><label for="campaign">Campaign (optional)</label><select id="campaign"><option value="">— No campaign —</option>${campaignOptions}</select></div>`:''}
         <div class="field"><label for="notes">Notes / Cheque Number</label><textarea id="notes" rows="2" maxlength="200"></textarea></div>
         <button id="collect" class="btn primary lg block">🖨 Collect &amp; Print — <span id="collect-amt">${money(0,cfg.currency)}</span></button>
       </div></div>
@@ -1928,7 +2072,9 @@ async function screenDonate(){
     const run=async()=>{const btn=$('#collect');btn.disabled=true;
       try{
         const fresh=await getStore('config');const seq=Number(fresh.nextReceiptSeq)||1;const receiptNo=`${fresh.receiptPrefix||'RCPT'}-${dateStamp()}-${pad(seq)}`;const open=App.openTill();const donor=ui.donorId?donorById(ui.donorId):null;const purposeSel=$('#purpose').value;
-        const d={id:uid(),receiptNo,donorId:donor?.id??null,donorName:donor?.name??'Walk-in',amount:p,purpose:purposeSel==='Other'?($('#purpose-other').value.trim()||'Other'):purposeSel,paymentMode:app.querySelector('input[name="mode"]:checked').value,notes:$('#notes').value.trim(),cashier:fresh.cashierName||'Volunteer',tillSessionId:open?.id??null,createdAt:nowISO(),status:'active',voidReason:''};
+        const campaignEl=$('#campaign');
+        const campaignId=campaignEl?campaignEl.value||null:null;
+        const d={id:uid(),receiptNo,donorId:donor?.id??null,donorName:donor?.name??'Walk-in',amount:p,purpose:purposeSel==='Other'?($('#purpose-other').value.trim()||'Other'):purposeSel,paymentMode:app.querySelector('input[name="mode"]:checked').value,campaignId,notes:$('#notes').value.trim(),cashier:fresh.cashierName||'Volunteer',tillSessionId:open?.id??null,createdAt:nowISO(),status:'active',voidReason:''};
         fresh.nextReceiptSeq=seq+1;await setStore('config',fresh);App.state.config=fresh;App.state.donations.push(d);await persistDonations();App.syncBadges();App.toast(`Receipt ${receiptNo} saved`,'success');ui.amount='';ui.donorId=null;
         app.innerHTML=`<div class="card" style="max-width:620px;margin:1.5rem auto"><div class="bd center" style="padding:1.6rem 1rem"><div style="font-size:3.2rem">✅</div><h3 style="margin:.5rem 0">Donation Recorded</h3><div class="mono" style="font-size:1.05rem;font-weight:900">${esc(d.receiptNo)}</div><div style="font-size:clamp(1.3rem,6vw,1.8rem);font-weight:900;color:var(--green3);margin:.5rem 0">${money(d.amount,cfg.currency)}</div><p class="muted">${esc(d.donorName)} · ${esc(d.paymentMode)} · ${esc(d.purpose)}</p>${open?'':'<div class="alert warn" style="margin:.75rem 0">Recorded without an open till.</div>'}<div class="row" style="justify-content:center;margin-top:1rem"><button class="btn primary lg" id="p-now">🖨 Print</button><button class="btn lg" id="p-prev">👁 Preview</button><button class="btn amber lg" id="p-next">➕ Next Donation</button></div><p class="small muted" style="margin-top:1rem"><a href="#/donations">View All Donations</a></p></div></div>`;
         $('#p-now').onclick=()=>printDonation(d,{paper:cfg.paperSize,copies:1,scale:1,density:'normal',logo:true,link:cfg.enableQR,footer:true,cut:false});
@@ -2577,12 +2723,12 @@ async function screenSettings(){
     <div class="row"><button class="btn primary" id="card-save">💾 Save Card Settings</button><span class="grow"></span><span class="small muted">Next member #: <b>#${cfg.nextMemberSeq||1}</b></span></div>
   </div></div>
   <div class="card" style="margin-top:1rem"><div class="hd">💾 Data &amp; Backup</div><div class="bd">
-    <p class="small muted">Stored offline via ${storageMode} · ${App.state.donors.length} donors · ${App.state.donations.length} donations · ${App.state.expenses.length} expenses · ${App.state.tillSessions.length} till sessions · next donor #${cfg.nextDonorSeq} · next receipt #${cfg.nextReceiptSeq} · next expense #${cfg.nextExpenseSeq}</p>
+    <p class="small muted">Stored offline via ${storageMode} · ${App.state.donors.length} donors · ${App.state.donations.length} donations · ${App.state.expenses.length} expenses · ${App.state.campaigns.length} campaigns · ${App.state.tillSessions.length} till sessions · next donor #${cfg.nextDonorSeq} · next receipt #${cfg.nextReceiptSeq} · next expense #${cfg.nextExpenseSeq}</p>
     <div class="row"><button class="btn primary" id="backup">⬇ Backup JSON</button><button class="btn" id="restore">⬆ Restore JSON</button><button class="btn blue" id="export-all">⬇ Export Donations CSV</button></div>
     <details class="danger-zone" style="margin-top:.9rem">
       <summary>⚠️ Advanced Data Operations</summary>
       <div class="dz-body">
-        <p class="small muted" style="margin:0 0 .6rem">Load the built-in demo dataset. This will <b>replace</b> all current data with sample donors, donations, expenses and till sessions.</p>
+        <p class="small muted" style="margin:0 0 .6rem">Load the built-in demo dataset. This will <b>replace</b> all current data with sample donors, donations, expenses, campaigns and till sessions.</p>
         <button class="btn sm amber" id="reseed" style="margin-right:.4rem">🎲 Load Demo Data</button>
         <button class="btn sm danger" id="wipe">🗑 Wipe All Data</button>
       </div>
@@ -2639,9 +2785,9 @@ async function screenSettings(){
   $('#restore').onclick=()=>document.getElementById('restore-file').click();
   $('#export-all').onclick=()=>{download(csvFor(App.state.donations),`donations-all-${stampFile()}.csv`,'text/csv');App.toast('CSV exported','success');};
   $('#reseed').onclick=()=>{
-    confirmModal('Load Demo Data?','This will <b>replace</b> all current data (donors, donations, expenses, till sessions, settings) with the built-in sample dataset. Your current data will be lost unless you have a backup.',async()=>{
+    confirmModal('Load Demo Data?','This will <b>replace</b> all current data (donors, donations, expenses, campaigns, till sessions, settings) with the built-in sample dataset. Your current data will be lost unless you have a backup.',async()=>{
       const s=seedData();
-      for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,s[k]);
+      for(const k of['config','donors','donations','tillSessions','expenses','campaigns'])await setStore(k,s[k]);
       Object.assign(App.state,s);
       applyPaperSize(s.config.paperSize);
       App.syncBadges();syncLockUI();resetIdleTimer();
@@ -2649,8 +2795,8 @@ async function screenSettings(){
       screenSettings();
     },'Load Demo Data',true);
   };
-  $('#wipe').onclick=()=>modal({title:'🗑 Wipe All Data?',body:`<div class="alert danger"><b>This will permanently delete everything</b> from this device — config, donors, donations, expenses, till sessions, PIN, and settings. This cannot be undone.</div><div class="field"><label>Type <code>WIPE</code> to confirm</label><input id="wipe-input" autocomplete="off"></div><p class="small muted">Tip: export a backup first if you want to keep your data.</p>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-w disabled>🗑 Wipe Everything</button>`,onMount(el,close){const inp=el.querySelector('#wipe-input'),btn=el.querySelector('[data-w]');inp.oninput=()=>btn.disabled=inp.value.trim()!=='WIPE';el.querySelector('[data-c]').onclick=close;btn.onclick=async()=>{
-    for(const k of['donors','donations','tillSessions','expenses'])await localforage.removeItem(k);
+  $('#wipe').onclick=()=>modal({title:'🗑 Wipe All Data?',body:`<div class="alert danger"><b>This will permanently delete everything</b> from this device — config, donors, donations, expenses, campaigns, till sessions, PIN, and settings. This cannot be undone.</div><div class="field"><label>Type <code>WIPE</code> to confirm</label><input id="wipe-input" autocomplete="off"></div><p class="small muted">Tip: export a backup first if you want to keep your data.</p>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-w disabled>🗑 Wipe Everything</button>`,onMount(el,close){const inp=el.querySelector('#wipe-input'),btn=el.querySelector('[data-w]');inp.oninput=()=>btn.disabled=inp.value.trim()!=='WIPE';el.querySelector('[data-c]').onclick=close;btn.onclick=async()=>{
+    for(const k of['donors','donations','tillSessions','expenses','campaigns'])await localforage.removeItem(k);
     const emptyConfig={orgName:'',address:'',phone:'',regNo:'',logoDataUrl:'',currency:'PKR',paperSize:'58',receiptPrefix:'RCPT',expensePrefix:'EXP',footerText:'',enableQR:false,qrBaseUrl:'',cashierName:'Volunteer',nextDonorSeq:1,nextReceiptSeq:1,nextMemberSeq:1,nextExpenseSeq:1,purposes:[...DEFAULT_PURPOSES],quickAmounts:[100,500,1000],savedViews:[],cardTheme:'forest',cashierPinHash:null,idleTimeoutMinutes:0,wiped:true};
     await localforage.setItem('config',emptyConfig);
     cache.clear();
@@ -2660,7 +2806,7 @@ async function screenSettings(){
   };}});
 }
 document.getElementById('logo-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(!file.type.startsWith('image/'))return App.toast('Choose an image file','warning');if(file.size>300*1024)return App.toast('Logo too large (max 300 KB)','warning');const reader=new FileReader();reader.onload=async()=>{App.state.config.logoDataUrl=String(reader.result);await persistConfig();App.toast('Logo updated','success');screenSettings();};reader.readAsDataURL(file);});
-document.getElementById('restore-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let obj;try{obj=JSON.parse(await file.text());}catch(_){return App.toast('Invalid JSON file','danger');}const data=obj?.data??obj;if(!data||typeof data!=='object'||!data.config||!Array.isArray(data.donors)||!Array.isArray(data.donations)||!Array.isArray(data.tillSessions))return App.toast('Not a valid DonationPOS backup','danger');if(data.donors.some(d=>!d.id||!d.name)||data.donations.some(d=>!d.id||!Number.isFinite(Number(d.amount))))return App.toast('Backup contains invalid records','danger');modal({title:'Restore Backup?',body:`<p>Backup contains <b>${data.donors.length}</b> donors, <b>${data.donations.length}</b> donations, <b>${data.expenses?.length||0}</b> expenses, <b>${data.tillSessions.length}</b> till sessions.</p><div class="alert danger">This overwrites all current data on this device.</div>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-r>Overwrite &amp; Restore</button>`,onMount(el,close){el.querySelector('[data-c]').onclick=close;el.querySelector('[data-r]').onclick=async()=>{data.config.nextDonorSeq=Math.max(1,parseInt(data.config.nextDonorSeq,10)||1);data.config.nextReceiptSeq=Math.max(1,parseInt(data.config.nextReceiptSeq,10)||1);data.config.nextMemberSeq=Math.max(1,parseInt(data.config.nextMemberSeq,10)||1);data.config.nextExpenseSeq=Math.max(1,parseInt(data.config.nextExpenseSeq,10)||1);if(!data.config.purposes||!data.config.purposes.length)data.config.purposes=[...DEFAULT_PURPOSES];data.donations=data.donations.map(d=>({...d,amount:Math.round(Number(d.amount))}));if(data.expenses)data.expenses=data.expenses.map(e=>({...e,amount:Math.round(Number(e.amount))}));else data.expenses=[];for(const k of['config','donors','donations','tillSessions','expenses'])await setStore(k,data[k]);Object.assign(App.state,{config:data.config,donors:data.donors,donations:data.donations,tillSessions:data.tillSessions,expenses:data.expenses});applyPaperSize(data.config.paperSize);close();App.syncBadges();App.toast('Backup restored','success');App.refresh();};}});});
+document.getElementById('restore-file').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;let obj;try{obj=JSON.parse(await file.text());}catch(_){return App.toast('Invalid JSON file','danger');}const data=obj?.data??obj;if(!data||typeof data!=='object'||!data.config||!Array.isArray(data.donors)||!Array.isArray(data.donations)||!Array.isArray(data.tillSessions))return App.toast('Not a valid DonationPOS backup','danger');if(data.donors.some(d=>!d.id||!d.name)||data.donations.some(d=>!d.id||!Number.isFinite(Number(d.amount))))return App.toast('Backup contains invalid records','danger');modal({title:'Restore Backup?',body:`<p>Backup contains <b>${data.donors.length}</b> donors, <b>${data.donations.length}</b> donations, <b>${data.expenses?.length||0}</b> expenses, <b>${data.campaigns?.length||0}</b> campaigns, <b>${data.tillSessions.length}</b> till sessions.</p><div class="alert danger">This overwrites all current data on this device.</div>`,footer:`<button class="btn ghost" data-c>Cancel</button><button class="btn danger" data-r>Overwrite &amp; Restore</button>`,onMount(el,close){el.querySelector('[data-c]').onclick=close;el.querySelector('[data-r]').onclick=async()=>{data.config.nextDonorSeq=Math.max(1,parseInt(data.config.nextDonorSeq,10)||1);data.config.nextReceiptSeq=Math.max(1,parseInt(data.config.nextReceiptSeq,10)||1);data.config.nextMemberSeq=Math.max(1,parseInt(data.config.nextMemberSeq,10)||1);data.config.nextExpenseSeq=Math.max(1,parseInt(data.config.nextExpenseSeq,10)||1);if(!data.config.purposes||!data.config.purposes.length)data.config.purposes=[...DEFAULT_PURPOSES];data.donations=data.donations.map(d=>({...d,amount:Math.round(Number(d.amount))}));if(data.expenses)data.expenses=data.expenses.map(e=>({...e,amount:Math.round(Number(e.amount))}));else data.expenses=[];if(data.campaigns)data.campaigns=data.campaigns.map(c=>({...c,targetAmount:Math.round(Number(c.targetAmount)||0)}));else data.campaigns=[];for(const k of['config','donors','donations','tillSessions','expenses','campaigns'])await setStore(k,data[k]);Object.assign(App.state,{config:data.config,donors:data.donors,donations:data.donations,tillSessions:data.tillSessions,expenses:data.expenses,campaigns:data.campaigns});applyPaperSize(data.config.paperSize);close();App.syncBadges();App.toast('Backup restored','success');App.refresh();};}});});
 
 /* ================= mobile menu ================= */
 const menuEl=document.getElementById('mobile-menu');
@@ -2695,7 +2841,7 @@ menuEl.addEventListener('touchend',e=>{if(msx!=null&&e.changedTouches[0].clientX
 window.addEventListener('resize',debounce(()=>{if(window.innerWidth>768&&menuOpen)closeMenu();},120));
 
 /* ================= router ================= */
-const routes={dashboard:screenDashboard,donate:screenDonate,donors:screenDonors,donations:screenDonations,expenses:screenExpenses,reports:screenReports,till:screenTill,settings:screenSettings};
+const routes={dashboard:screenDashboard,donate:screenDonate,donors:screenDonors,donations:screenDonations,campaigns:screenCampaigns,expenses:screenExpenses,reports:screenReports,till:screenTill,settings:screenSettings};
 function parseHash(){const raw=(location.hash||'#/dashboard').slice(1);const[path,query]=raw.split('?');const seg=path.split('/').filter(Boolean);const base=seg[0]||'dashboard';const params={};if(seg[1])params.id=decodeURIComponent(seg[1]);if(query)for(const[k,v]of new URLSearchParams(query))params[k]=v;return{base,params};}
 async function router(){
   const{base,params}=parseHash();const route=routes[base]?base:'dashboard';App.state.route=route;
@@ -2748,7 +2894,7 @@ async function repairSW(){
   swRegPromise=registerSW();await swRegPromise;location.reload();
 }
 async function openInstallDoctor(){
-  modal({title:'📲 Install Donation POS',wide:true,body:`<div id="install-checks" class="grid" style="gap:.5rem"><div class="empty" style="padding:1rem">Checking install requirements…</div></div><div id="install-actions" class="row" style="margin-top:1rem"></div><div class="hr"></div><div class="install-note"><span class="ico">ℹ️</span><div>This is a pure offline page. For browser installation, the same folder must be served from HTTPS or localhost.</div></div>`,footer:`<button class="btn ghost" data-close>Close</button><button class="btn" data-repair>Repair Offline Cache</button><button class="btn primary" data-reload>Reload &amp; Retry</button>`,onMount(el,close){
+  modal({title:'📲 Install Donation POS',wide:true,body:`<div id="install-checks" class="grid" style="gap:.5rem"><div class="empty" style="padding:1rem">Checking install requirements…</div></div><div id="install-actions" class="row" style="margin-top:1rem"></div><div class="hr"></div><div class="install-note"><span class="ico">ℹ️</span><div>This is a offline app. For browser installation, the same folder must be served from HTTPS or localhost.</div></div>`,footer:`<button class="btn ghost" data-close>Close</button><button class="btn" data-repair>Repair Offline Cache</button><button class="btn primary" data-reload>Reload &amp; Retry</button>`,onMount(el,close){
     el.querySelector('[data-close]').onclick=close;el.querySelector('[data-reload]').onclick=()=>location.reload();el.querySelector('[data-repair]').onclick=repairSW;
     (async()=>{
       const sw=await swRegPromise;let manifest={ok:false,error:'Not loaded'};
