@@ -1,4 +1,4 @@
-const CACHE = 'donation-pos-offline-v19';
+const CACHE = 'donation-pos-offline-v20';
 const SHELL = [
   './',
   './index.html',
@@ -6,6 +6,9 @@ const SHELL = [
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './shortcut-donate-192.png',
+  './shortcut-receipts-192.png',
+  './shortcut-till-192.png',
   'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',
   'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'
 ];
