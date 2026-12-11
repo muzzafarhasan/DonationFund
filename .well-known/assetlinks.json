@@ -5,9 +5,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.muzzafarhasan.twa",
+      "package_name": "app.netlify.donationfund_o3y0.twa",
       "sha256_cert_fingerprints": [
-        "26:05:6A:54:C2:15:BD:83:24:2F:64:1C:10:EC:30:DC:34:A7:05:10:AC:2A:07:DE:ED:11:84:2A:6C:00:C5:13"
+        "33:31:45:E3:1A:97:B6:3F:23:0D:06:91:8E:3A:A6:1F:A3:5D:EA:56:52:77:C3:34:CD:AF:C0:0D:9C:2D:B9:E9"
       ]
     }
   }
